@@ -160,9 +160,17 @@ Check: `.routes[].custom_domain == true` and `.workers_dev == false` at top leve
 
 ## Current gaps
 
-No MUST gaps found by the Consistency sweep of 2026-11-24. Not checked: CF-23 and live CF-19 (live URLs), CF-21
-(rate limiting on unauthenticated routes) in every repo. agent-idea and ideasquared-bot have no staging
+MUST gaps from the Consistency sweep of 2026-12-08.
+
+| Repo            | Rule ID | What is missing                                                                                  |
+| --------------- | ------- | ------------------------------------------------------------------------------------------------ |
+| pairflix        | CF-10   | `workers-types` remains in `packages/db` and `services/api` (open PR pairflix#231)               |
+
+Closed this run: ideasquared-bot CF-04 and CF-19 (PR ideasquared-bot#51).
+
+Not checked: CF-23 and live CF-19 (live URLs), CF-24 in creatrgrid. agent-idea and ideasquared-bot have no staging
 environment; for internal tools that is a SHOULD gap (CF-06/07), not listed.
 
-Open question: CF-18 and SITE-17 say `deploy.yml@v1`, but agent-idea and ideasquared-website pin shipper to a SHA
-(with a CI check that the pins match). The rule and the repos disagree; the rule needs a decision (see COMMON-19).
+Open question: CF-18 and SITE-17 say `deploy.yml@v1`, but agent-idea, ideasquared-bot, ideasquared-website, pairflix
+and creatrgrid pin shipper to a SHA (with a CI check that the pins match). The rule and the repos disagree; the rule
+needs a decision (see COMMON-19).

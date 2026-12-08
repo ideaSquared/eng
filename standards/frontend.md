@@ -118,32 +118,30 @@ Check: the audit's report lists findings per heuristic.
 
 ## Current gaps
 
-Found by the Consistency sweep of 2026-11-24. "PR" means a `chore(standards)` PR is open and closes it. UI-07, UI-14
-and the live-page checks belong to the Monthly UI audit and were not checked.
+Found by the Consistency sweep of 2026-12-08. UI-07, UI-14 and the live-page checks belong to the Monthly UI audit
+and were not checked.
 
-| Repo                | Rule  | Gap                                                                                       |
-| ------------------- | ----- | ----------------------------------------------------------------------------------------- |
-| creatrgrid          | UI-01 | no WCAG 2.2 AA statement in `CLAUDE.md` (PR creatrgrid#113)                               |
-| creatrgrid          | UI-04 | `jsx-a11y` not in the ESLint config (PR creatrgrid#113)                                   |
-| creatrgrid          | UI-05 | `outline: none` on `:focus` in about 8 `.css.ts` files, no `:focus-visible` style          |
-| creatrgrid          | UI-08 | no global `prefers-reduced-motion` rule                                                   |
-| creatrgrid          | UI-09 | dashboard and admin set no per-route document title                                       |
-| creatrgrid          | UI-10 | no 320px viewport test                                                                    |
-| pairflix            | UI-01 | no WCAG 2.2 AA statement (PR pairflix#144)                                                |
-| pairflix            | UI-05 | focus outline removed on TagInput and Textarea (PR pairflix#144)                          |
-| pairflix            | UI-08 | no global `prefers-reduced-motion` rule (PR pairflix#144)                                 |
-| pairflix            | UI-09 | no per-route title; `lang` is `en` (client fixed in PR pairflix#144, admin not reviewed)  |
-| pairflix            | UI-10 | no 320px viewport test                                                                    |
-| pairflix            | UI-12 | no Design System artifact linked from the README                                          |
-| pairflix            | UI-13 | about 529 colour or px literals outside the theme files                                   |
-| adopt-dont-shop     | UI-05 | `outline: none` without `:focus-visible` in 6 files (PR adopt-dont-shop#1807)             |
-| adopt-dont-shop     | UI-08 | no global `prefers-reduced-motion` rule (PR adopt-dont-shop#1807)                         |
-| adopt-dont-shop     | UI-09 | no per-route document title                                                               |
-| adopt-dont-shop     | UI-10 | no 320px reflow test (PR adopt-dont-shop#1807)                                            |
-| adopt-dont-shop     | UI-12 | no Design System artifact linked from the README                                          |
-| adopt-dont-shop     | UI-13 | colour and spacing literals remain (ratchet at 1195)                                      |
-| adopt-dont-shop     | UI-17 | loading, empty and error states not audited per page                                      |
-| adopt-dont-shop     | UI-18 | destructive-confirm coverage not audited per page                                         |
-| ideasquared-website | UI-01 | no WCAG 2.2 AA statement in `CLAUDE.md` (PR ideasquared-website#115)                      |
-| ideasquared-website | UI-12 | README links no Design System artifact                                                    |
-| ideasquared-website | UI-13 | about 88 raw `px` values in `styles/site.css` outside `tokens.css`                         |
+| Repo                | Rule  | Gap |
+| ------------------- | ----- | --- |
+| creatrgrid          | UI-03 | `color-contrast` is off in the jsdom axe test (browser scans cover it; see rule note) |
+| creatrgrid          | UI-12 | no Design System artifact linked from the README (needs a person) |
+| creatrgrid          | UI-13 | about 87 `px` values and 15 colour literals outside the theme files |
+| creatrgrid          | UI-17 | loading, empty and error states not audited per page |
+| creatrgrid          | UI-18 | destructive-confirm coverage not audited per page |
+| pairflix            | UI-04 | oxlint `jsx-a11y` plugin is on, but the rule names `eslint-plugin-jsx-a11y` (needs a person) |
+| pairflix            | UI-12 | no Design System artifact linked from the README (needs a person) |
+| pairflix            | UI-13 | about 369 colour or px literals outside the theme files |
+| pairflix            | UI-17 | not audited per page |
+| pairflix            | UI-18 | not audited per page |
+| adopt-dont-shop     | UI-05 | `outline: none` with `:focus` but no `:focus-visible` in Input, TextArea, DateInput, SelectInput |
+| adopt-dont-shop     | UI-12 | no Design System artifact linked from the README (needs a person) |
+| adopt-dont-shop     | UI-13 | colour and spacing literals remain (ratchet) |
+| adopt-dont-shop     | UI-17 | loading, empty and error states not audited per page |
+| adopt-dont-shop     | UI-18 | destructive-confirm coverage not audited per page |
+| ideasquared-website | UI-12 | README links no Design System artifact (needs a person) |
+| ideasquared-website | UI-13 | 112 raw `px` values in `styles/site.css` (the check also counts 1px borders and breakpoints; see rule note) |
+
+Closed since 2026-11-24: UI-01, UI-04, UI-05, UI-08 in creatrgrid; UI-02, UI-09 and UI-10 in creatrgrid (PR
+creatrgrid#146); UI-01, UI-05 (TagInput, Textarea), UI-08, UI-09 (client) and UI-10 in pairflix; UI-05 in pairflix
+(PR pairflix#233); UI-08 and UI-10 in adopt-dont-shop; UI-09 in adopt-dont-shop (PR adopt-dont-shop#2472);
+UI-01 in ideasquared-website.

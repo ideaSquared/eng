@@ -92,8 +92,11 @@ Check: `CLAUDE.md` states the CLI output rule; server paths pass COMMON-38's che
 
 ## Current gaps
 
-MUST gaps from the Consistency sweep of 2026-11-24 (dist is clean in eng, shipper and agent-idea).
+MUST gaps from the Consistency sweep of 2026-12-08 (dist is clean in eng, shipper and agent-idea).
 
-| Repo    | Rule ID | What is missing                                                                              |
-| ------- | ------- | -------------------------------------------------------------------------------------------- |
+| Repo    | Rule ID | What is missing                                                                                          |
+| ------- | ------- | -------------------------------------------------------------------------------------------------------- |
 | shipper | CLI-12  | `package.json` is 1.1.0 but only tags `v1` and `v1.0.0` exist; run the Release workflow (needs a person) |
+| eng     | CLI-10  | no tests for the non-TTY prompt path or the production confirmation                                       |
+
+Closed this run: eng CLI-11 (colour follows `NO_COLOR`, `FORCE_COLOR` and TTY; PR eng#46).

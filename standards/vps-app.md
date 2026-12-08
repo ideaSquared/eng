@@ -177,5 +177,12 @@ Check: compose files use `secrets:` or `env_file:` paths, no literal secret valu
 
 ## Current gaps
 
-No MUST gaps found by the Consistency sweep of 2026-11-24 (adopt-dont-shop). Not checked: VPS-19 (redirect),
-VPS-20 (headers), VPS-26 (rollback drill recency).
+MUST gaps from the Consistency sweep of 2026-12-08 (adopt-dont-shop).
+
+| Repo            | Rule ID | What is missing                                                                  |
+| --------------- | ------- | -------------------------------------------------------------------------------- |
+| adopt-dont-shop | VPS-22  | no manual restore drill logged yet (first due 2026-12-31; needs a person)        |
+| adopt-dont-shop | VPS-25  | `ship.yaml` has no `production` environment or `requires: [staging]` (needs a person) |
+| adopt-dont-shop | VPS-28  | `uptime.yml` cron is commented out until production exists (needs a person)      |
+
+Not checked: VPS-19 (redirect), VPS-20 (headers), VPS-26 (rollback drill recency).
