@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { clinkScript, hasOtherStarship, paint, PROFILE_MARKER, SCHEME_NAME, starshipConfig, windowsTerminalFragment, withPrompt } from '../src/theme.ts';
+import {
+  clinkScript,
+  colourEnabled,
+  hasOtherStarship,
+  paint,
+  PROFILE_MARKER,
+  SCHEME_NAME,
+  starshipConfig,
+  windowsTerminalFragment,
+  withPrompt,
+} from '../src/theme.ts';
 
 describe('withPrompt', () => {
   it('adds the prompt to a bash or zsh profile', () => {
@@ -58,6 +68,24 @@ describe('the skin', () => {
 describe('paint', () => {
   it('colours text with a palette hex', () => {
     expect(paint('#8B5CF6', 'hi')).toBe('\x1b[38;2;139;92;246mhi\x1b[0m');
+  });
+});
+
+describe('colourEnabled', () => {
+  it('is on for a terminal and off for a pipe', () => {
+    expect(colourEnabled({}, true)).toBe(true);
+    expect(colourEnabled({}, false)).toBe(false);
+  });
+
+  it('is off when NO_COLOR is non-empty, even in a terminal or with FORCE_COLOR', () => {
+    expect(colourEnabled({ NO_COLOR: '1' }, true)).toBe(false);
+    expect(colourEnabled({ NO_COLOR: '1', FORCE_COLOR: '1' }, true)).toBe(false);
+    expect(colourEnabled({ NO_COLOR: '' }, true)).toBe(true);
+  });
+
+  it('is on for a pipe when FORCE_COLOR is set', () => {
+    expect(colourEnabled({ FORCE_COLOR: '1' }, false)).toBe(true);
+    expect(colourEnabled({ FORCE_COLOR: '0' }, false)).toBe(false);
   });
 });
 
