@@ -95,8 +95,16 @@ export const withPrompt = (profile: string, shell: Shell, configPath: string): s
 // True when the profile already starts Starship some other way, so adding ours would replace that prompt.
 export const hasOtherStarship = (profile: string): boolean => !profile.includes(PROFILE_MARKER) && /starship init/.test(profile);
 
-// Wraps text in a 24-bit colour for plain terminal output outside the app.
+// Colour is off when NO_COLOR is set to a non-empty value or output is not a terminal; FORCE_COLOR turns it back on.
+export const colourEnabled = (env: NodeJS.ProcessEnv, isTTY: boolean): boolean => {
+  if (env.NO_COLOR) return false;
+  if (env.FORCE_COLOR !== undefined && env.FORCE_COLOR !== '' && env.FORCE_COLOR !== '0') return true;
+  return isTTY;
+};
+
+// Wraps text in a 24-bit colour for plain terminal output outside the app; unchanged when colour is off.
 export const paint = (hex: string, text: string): string => {
+  if (!colourEnabled(process.env, Boolean(process.stdout.isTTY))) return text;
   const [r, g, b] = [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
   return `\x1b[38;2;${r};${g};${b}m${text}\x1b[0m`;
 };
