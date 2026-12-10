@@ -245,25 +245,37 @@ Check: a workflow uses `ossf/scorecard-action` (SHA-pinned) with `schedule:`.
 
 ## Current gaps
 
-MUST gaps from the Consistency sweep of 2026-11-24 (default branches). "PR" means a `chore(standards)` PR is open
+MUST gaps from the Consistency sweep of 2026-12-08 (default branches). "PR" means a `chore(standards)` PR is open
 and closes it. SHOULD gaps are not listed here.
 
-| Repo                | Rule ID    | What is missing                                                                                          |
-| ------------------- | ---------- | -------------------------------------------------------------------------------------------------------- |
-| creatrgrid          | COMMON-40  | no `LICENSE` (PR creatrgrid#113)                                                                         |
-| pairflix            | COMMON-36  | `CLAUDE.md` lacks the `skills/logging` path (PR pairflix#144)                                            |
-| agent-idea          | COMMON-16  | `ci.yml` PR runs never cancel superseded runs (PR agent-idea#32)                                         |
-| agent-idea          | COMMON-02 | `engines.node` is `>=24.0.0 <25.0.0`; cli-tool needs `>=24` (PR agent-idea#32)                           |
-| shipper             | COMMON-02  | `engines.node` was `>=24.0.0 <25.0.0`; cli-tool needs `>=24` (PR shipper#42)                             |
-| shipper             | COMMON-30  | no ruleset applies to `main` (needs a person)                                                            |
-| shipper             | COMMON-18  | no required status checks (needs a person)                                                               |
-| shipper             | COMMON-32  | secret scanning push protection is disabled (needs a person)                                             |
-| eng                 | COMMON-30  | no ruleset applies to `main` (needs a person)                                                            |
-| eng                 | COMMON-18  | no required status checks (needs a person)                                                               |
-| eng                 | COMMON-32  | secret scanning push protection is disabled (needs a person)                                             |
-| adopt-dont-shop     | COMMON-18  | `main` ruleset requires 3 checks, `ship.yaml` lists 4 (`Production Image Smoke` missing; needs a person) |
-| adopt-dont-shop     | COMMON-32  | secret scanning push protection is disabled (needs a person)                                             |
+| Repo                | Rule ID    | What is missing                                                                  |
+| ------------------- | ---------- | -------------------------------------------------------------------------------- |
+| agent-idea          | COMMON-18  | no required status checks (needs a person)                                       |
+| agent-idea          | COMMON-30  | no ruleset applies to `main` (needs a person)                                    |
+| agent-idea          | COMMON-32  | secret scanning push protection is disabled (needs a person)                     |
+| ideasquared-bot     | COMMON-18  | `master` ruleset has no required status checks (needs a person)                  |
+| ideasquared-bot     | COMMON-30  | `master` ruleset lacks required status checks (needs a person)                   |
+| ideasquared-bot     | COMMON-32  | secret scanning push protection is disabled (needs a person)                     |
+| ideasquared-website | COMMON-18  | no ruleset or branch protection on `main`, no required checks (needs a person)   |
+| ideasquared-website | COMMON-27  | Dependabot security updates are disabled, so no update PRs (needs a person)      |
+| ideasquared-website | COMMON-30  | no ruleset on `main` (needs a person)                                            |
+| ideasquared-website | COMMON-32  | secret scanning and push protection are disabled (needs a person)                |
+| shipper             | COMMON-18  | no required status checks (needs a person)                                       |
+| shipper             | COMMON-30  | no ruleset applies to `main` (needs a person)                                    |
+| shipper             | COMMON-32  | secret scanning push protection is disabled (needs a person)                     |
+| eng                 | COMMON-18  | no required status checks (needs a person)                                       |
+| eng                 | COMMON-30  | no ruleset applies to `main` (needs a person)                                    |
+| eng                 | COMMON-32  | secret scanning push protection is disabled (needs a person)                     |
+| pairflix            | COMMON-10  | oxlint, no ESLint flat config (needs a person: adopt ESLint or amend the rule)   |
+| pairflix            | COMMON-32  | secret scanning push protection is disabled (needs a person)                     |
+| adopt-dont-shop     | COMMON-15  | `ci.yml` does not run on push to `main`; `ship.yml` dispatches it per deploy (deliberate; needs a decision) |
+| adopt-dont-shop     | COMMON-32  | secret scanning push protection is disabled (needs a person)                     |
 
-Not checked (the sweep's API access is blocked): COMMON-27 and COMMON-33 in every repo; COMMON-18, -30 and -32 in
-creatrgrid, pairflix, agent-idea, ideasquared-bot and ideasquared-website (creatrgrid's CI notes that rulesets are
-unavailable on its plan). eng's `LICENSE` is MIT with a named holder: confirm that is intended (COMMON-40).
+Closed since 2026-11-24: creatrgrid COMMON-40, pairflix COMMON-36 and COMMON-07 (PR pairflix#233), agent-idea
+COMMON-02 and COMMON-16, shipper COMMON-02, adopt-dont-shop COMMON-18, adopt-dont-shop COMMON-16 (PR
+adopt-dont-shop#2472).
+
+Not checked (the sweep's API access is blocked): COMMON-27 and COMMON-33 in every repo except
+ideasquared-website's COMMON-27 (checked, listed above); COMMON-18, -30 and -32 in creatrgrid (the rules API returns
+403 on its plan). eng's `LICENSE` is MIT with a named holder: confirm that is intended (COMMON-40). Open question:
+adopt-dont-shop is AGPL-3.0-only, while the owner decision at the top of this file says products are proprietary.
