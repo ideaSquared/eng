@@ -13,6 +13,7 @@ export const REPOS: readonly string[] = [
   'pairflix',
   'shipper',
   'social-generator',
+  'social-publisher',
 ];
 
 // Global CLIs, installed and updated from their repos' default branches, with the command each one gives you.

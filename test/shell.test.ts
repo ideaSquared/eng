@@ -232,6 +232,7 @@ describe('tab completion', () => {
     expect(complete('deploy ideasquared-')).toEqual([['ideasquared-bot ', 'ideasquared-website '], 'ideasquared-']);
     expect(complete('deploy ga')[0]).toEqual([]);
     expect(complete('rollback ag')[0]).toEqual(['agent-idea ']);
+    expect(complete('deploy so')[0]).toEqual(['social-publisher ']);
     expect(complete('redeploy c')[0]).toEqual(['creatrgrid ']);
   });
 

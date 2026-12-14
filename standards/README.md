@@ -52,6 +52,7 @@ the fix is a PR to this table.
 | `eng`                 | cli-tool                      | also ships `install.sh` / `install.ps1`                                     |
 | `shipper`             | cli-tool                      | also ships the reusable deploy workflow every deployable repo calls         |
 | `ideasquared-website` | static-site, frontend         | static HTML on Workers static assets (still on Netlify today: a gap)        |
+| `social-publisher`    | cloudflare-app                | internal tool: one Worker with a Durable Object, R2 and a React/Vite app on static assets |
 
 "Internal tool" means used only by the ideaSquared team, not by customers or the public; rules that differ for
 internal tools (CF-06, CF-07) say so. Every other repo is public-facing.

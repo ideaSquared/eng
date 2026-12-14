@@ -11,6 +11,7 @@ export const REPOS = [
     'pairflix',
     'shipper',
     'social-generator',
+    'social-publisher',
 ];
 // Global CLIs, installed and updated from their repos' default branches, with the command each one gives you.
 export const GLOBAL_CLIS = {
