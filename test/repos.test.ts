@@ -40,6 +40,7 @@ describe('planRepo', () => {
 describe('the repo list', () => {
   it('has the repos developers work in, and none that were retired', () => {
     expect(REPOS).toContain('ideasquared-website');
+    expect(REPOS).toContain('social-publisher');
     expect(REPOS.filter((name) => name.startsWith('gaminginit'))).toEqual([]);
   });
 });

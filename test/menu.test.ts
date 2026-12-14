@@ -29,7 +29,7 @@ describe('the menu search index', () => {
 
 describe('the product lists', () => {
   it('deploys the products shipper knows, and no retired ones', () => {
-    expect(SHIP_PRODUCTS).toEqual(['ads', 'agent-idea', 'creatrgrid', 'ideasquared-bot', 'ideasquared-website', 'pairflix']);
+    expect(SHIP_PRODUCTS).toEqual(['ads', 'agent-idea', 'creatrgrid', 'ideasquared-bot', 'ideasquared-website', 'pairflix', 'social-publisher']);
   });
 
   it('reads logs and runs only for the projects agent-idea serves', () => {
