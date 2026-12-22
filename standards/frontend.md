@@ -118,7 +118,7 @@ Check: the audit's report lists findings per heuristic.
 
 ## Current gaps
 
-Found by the Consistency sweep of 2026-12-08. UI-07, UI-14 and the live-page checks belong to the Monthly UI audit
+Found by the Consistency sweep of 2026-12-22. UI-07, UI-14 and the live-page checks belong to the Monthly UI audit
 and were not checked.
 
 | Repo                | Rule  | Gap |
@@ -128,9 +128,9 @@ and were not checked.
 | creatrgrid          | UI-13 | about 87 `px` values and 15 colour literals outside the theme files |
 | creatrgrid          | UI-17 | loading, empty and error states not audited per page |
 | creatrgrid          | UI-18 | destructive-confirm coverage not audited per page |
-| pairflix            | UI-04 | oxlint `jsx-a11y` plugin is on, but the rule names `eslint-plugin-jsx-a11y` (needs a person) |
+| pairflix            | UI-02 | `apps/admin` has no axe tests on its routes (admin vitest mocks the components package) |
 | pairflix            | UI-12 | no Design System artifact linked from the README (needs a person) |
-| pairflix            | UI-13 | about 369 colour or px literals outside the theme files |
+| pairflix            | UI-13 | about 524 colour or px literal lines outside the theme files |
 | pairflix            | UI-17 | not audited per page |
 | pairflix            | UI-18 | not audited per page |
 | adopt-dont-shop     | UI-05 | `outline: none` with `:focus` but no `:focus-visible` in Input, TextArea, DateInput, SelectInput |

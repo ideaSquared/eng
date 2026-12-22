@@ -160,13 +160,9 @@ Check: `.routes[].custom_domain == true` and `.workers_dev == false` at top leve
 
 ## Current gaps
 
-MUST gaps from the Consistency sweep of 2026-12-08.
+MUST gaps from the Consistency sweep of 2026-12-22. None open.
 
-| Repo            | Rule ID | What is missing                                                                                  |
-| --------------- | ------- | ------------------------------------------------------------------------------------------------ |
-| pairflix        | CF-10   | `workers-types` remains in `packages/db` and `services/api` (open PR pairflix#231)               |
-
-Closed this run: ideasquared-bot CF-04 and CF-19 (PR ideasquared-bot#51).
+Closed since 2026-12-08: pairflix CF-10 (no `workers-types` left).
 
 Not checked: CF-23 and live CF-19 (live URLs), CF-24 in creatrgrid. agent-idea and ideasquared-bot have no staging
 environment; for internal tools that is a SHOULD gap (CF-06/07), not listed.
