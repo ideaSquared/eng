@@ -3,7 +3,7 @@
 Applies to every repo in [README.md](README.md), whatever its type.
 
 **Owner decisions (fixed; change only with the owner's approval):** Node.js 24 LTS everywhere; Dependabot (not
-Renovate); pnpm workspaces; deploys through `ideaSquared/shipper` (`ship.yaml` + its reusable workflow); logging
+Renovate), with security updates at once and version updates monthly; pnpm workspaces; deploys through `ideaSquared/shipper` (`ship.yaml` + its reusable workflow); logging
 through `@ideasquared/log` with the shared logging skill (canonical copy `agent-idea/.claude/skills/logging/SKILL.md`);
 Conventional Commits; TypeScript strict; GitHub for work tracking (pull requests by default); Cloudflare frontends on
 Workers static assets; static sites also move from Netlify to Workers static assets, deployed through shipper; a staging environment is required for anything public-facing, optional for internal tools
@@ -127,14 +127,20 @@ Check: every checkout step without a later `git push` in the job has `persist-cr
 
 ## Dependency updates
 
-**COMMON-24** · MUST · `.github/dependabot.yml` (`version: 2`) has an `npm` entry (it covers pnpm lockfiles) and a
-`github-actions` entry, both `directory: /` and at least weekly; repos with a Dockerfile or compose file add `docker`
-and `docker-compose` entries (see VPS-11). [S10][S11]
-Check: `yq '.updates[].package-ecosystem' .github/dependabot.yml` includes `npm` and `github-actions`.
+**COMMON-24** · MUST · `.github/dependabot.yml` (`version: 2`) has an entry for each package ecosystem the repo uses:
+`github-actions` in every repo, `npm` where there is a `package.json` (it covers pnpm lockfiles), `pip` where there are
+Python requirements; repos with a Dockerfile or compose file add `docker` and `docker-compose` entries (see VPS-11).
+Every entry has `schedule.interval: monthly`, no more and no less often. Security updates do not wait for this schedule
+(COMMON-27). [S10][S11]
+Check: `yq '.updates[].package-ecosystem' .github/dependabot.yml` lists every ecosystem in the repo, and
+`yq '.updates[].schedule.interval' .github/dependabot.yml | sort -u` prints only `monthly`.
 
-**COMMON-25** · SHOULD · Dependabot groups minor and patch updates into one PR per ecosystem, uses
-`commit-message.prefix: chore(deps)` (passes commitlint), and sets `cooldown.default-days` of at least 3. [S10]
-Check: each entry has `groups` with `update-types: [minor, patch]`, the prefix, and `cooldown.default-days >= 3`.
+**COMMON-25** · SHOULD · Dependabot groups minor and patch updates into one PR per ecosystem, opens each major as its own
+PR, uses `commit-message.prefix: chore(deps)` (passes commitlint), and sets `cooldown.default-days` of at least 3. A named
+group for packages that must move together (for example `react` and `react-dom`), or that need their own PR, may include
+majors when a comment or the repo's docs say why. [S10]
+Check: each entry has a group with `update-types: [minor, patch]`, any other group has a stated reason, the prefix, and
+`cooldown.default-days >= 3`.
 
 **COMMON-26** · MUST · No other update bot is configured (no `renovate.json`, `.renovaterc*`, or `renovate` key in
 `package.json`).
