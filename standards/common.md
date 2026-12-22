@@ -277,6 +277,7 @@ and closes it. SHOULD gaps are not listed here.
 | pairflix            | COMMON-10  | oxlint, no ESLint flat config (needs a person: adopt ESLint or amend the rule)   |
 | pairflix            | COMMON-32  | secret scanning push protection is disabled (needs a person)                     |
 | adopt-dont-shop     | COMMON-15  | `ci.yml` does not run on push to `main`; `ship.yml` dispatches it per deploy (deliberate; needs a decision) |
+| adopt-dont-shop     | COMMON-24  | Dependabot was monthly, rule needs weekly (PR adopt-dont-shop#2576)              |
 | adopt-dont-shop     | COMMON-32  | secret scanning push protection is disabled (needs a person)                     |
 
 Closed since 2026-11-24: creatrgrid COMMON-40, pairflix COMMON-36 and COMMON-07 (PR pairflix#233), agent-idea

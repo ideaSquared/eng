@@ -177,12 +177,13 @@ Check: compose files use `secrets:` or `env_file:` paths, no literal secret valu
 
 ## Current gaps
 
-MUST gaps from the Consistency sweep of 2026-12-08 (adopt-dont-shop).
+MUST gaps from the Consistency sweep of 2026-12-22 (adopt-dont-shop).
 
 | Repo            | Rule ID | What is missing                                                                  |
 | --------------- | ------- | -------------------------------------------------------------------------------- |
 | adopt-dont-shop | VPS-22  | no manual restore drill logged yet (first due 2026-12-31; needs a person)        |
 | adopt-dont-shop | VPS-25  | `ship.yaml` has no `production` environment or `requires: [staging]` (needs a person) |
 | adopt-dont-shop | VPS-28  | `uptime.yml` cron is commented out until production exists (needs a person)      |
+| adopt-dont-shop | VPS-13/14 | `lib-types-watcher` (base compose, no profile) shows in the resolved production config without healthcheck, limits, cap_drop or log rotation (probably dev-only; needs a profile or confirmation) |
 
 Not checked: VPS-19 (redirect), VPS-20 (headers), VPS-26 (rollback drill recency).

@@ -133,7 +133,7 @@ and were not checked.
 | pairflix            | UI-13 | about 524 colour or px literal lines outside the theme files |
 | pairflix            | UI-17 | not audited per page |
 | pairflix            | UI-18 | not audited per page |
-| adopt-dont-shop     | UI-05 | `outline: none` with `:focus` but no `:focus-visible` in Input, TextArea, DateInput, SelectInput |
+| adopt-dont-shop     | UI-05 | `:focus-visible` fix for Input, TextArea, DateInput, SelectInput (PR adopt-dont-shop#2576) |
 | adopt-dont-shop     | UI-12 | no Design System artifact linked from the README (needs a person) |
 | adopt-dont-shop     | UI-13 | colour and spacing literals remain (ratchet) |
 | adopt-dont-shop     | UI-17 | loading, empty and error states not audited per page |
