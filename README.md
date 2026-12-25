@@ -96,7 +96,7 @@ The palette lives in `src/theme.ts`.
 
 - [`claude/ideasquared.md`](claude/ideasquared.md) is copied to `~/.claude/rules/ideasquared.md`, which Claude Code loads in every
   project. Your own `~/.claude/CLAUDE.md` is never changed.
-- The shared skills (now `logging`) are copied to `~/.claude/skills`. If you have your own skill with that name, yours is kept.
+- The shared skills (now `logging` and `public-claims-check`) are copied to `~/.claude/skills`. If you have your own skill with that name, yours is kept.
 - eng overwrites its copies on every update, so change them by PR here.
 - `CLAUDE_CONFIG_DIR` is used instead of `~/.claude` when it is set. Claude Code in the cloud does not read these files.
 

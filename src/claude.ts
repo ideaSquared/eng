@@ -11,7 +11,7 @@ const FILE = 'ideasquared.md';
 const MARKER = '.installed-by-eng';
 
 // Skills that apply in every repo, by folder name in eng's own .claude/skills.
-export const SHARED_SKILLS: readonly string[] = ['logging'];
+export const SHARED_SKILLS: readonly string[] = ['logging', 'public-claims-check'];
 
 export const claudeDir = (): string => process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude');
 
