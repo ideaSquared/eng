@@ -31,8 +31,8 @@ These are defaults. Where a repo's own `CLAUDE.md` says something different, fol
 ## Versions
 
 Every PR bumps the version by Semantic Versioning, in any repo or package that has one, because our release workflows publish a
-version only once. The exception is a repo where a tool sets the version, such as release-please in adopt-dont-shop or the pull
-request title in creatrgrid: there a bump by hand breaks the release, so only get the title right.
+version only once. The exception is a repo where the release sets the version from pull request titles, such as adopt-dont-shop
+and creatrgrid: leave the version alone there and get the title right.
 
 - Major for a breaking change (minor while below 1.0.0), minor for a feature, patch for everything else, docs and CI included.
 - Bump once per PR, by its largest change, from the version on the latest main. In a monorepo, bump only the packages that changed.
