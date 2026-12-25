@@ -3,6 +3,24 @@
 All notable changes to this project are documented here, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 format. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-25
+
+### Added
+
+- render-queue, social-publisher and social-generator, with its Python requirements.
+- agent-idea in the menu, for logs and runs.
+- `eng doctor` finds stale global copies of `ship`, `idea` and `eng`.
+
+### Changed
+
+- Every PR bumps the version, and merging it publishes a release.
+
+### Fixed
+
+- Colour is off for pipes and `NO_COLOR`.
+- A half-made `.venv` is repaired, and Python packages are skipped when `python3` has no venv module.
+- The installers put the pnpm global bin first on PATH and remove stale pnpm 10 shims.
+
 ## [0.1.0] - 2026-11-22
 
 ### Added

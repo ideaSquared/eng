@@ -14,6 +14,10 @@ eng sets up and updates an ideaSquared developer machine: the `install.sh` and `
 - The installers must stay safe to re-run: install only what is missing, never overwrite a user's setup.
 - `eng update` must never touch work in progress: it pulls only a clean checkout of the default branch.
 - Conventional commits (`feat:`, `fix:`, `chore:` ...), one change per PR, tests with behaviour changes.
+- Every PR bumps `version` in `package.json` by Semantic Versioning: major for a breaking change (minor below 1.0.0), minor for a
+  feature, patch for everything else, docs and CI included. Bump once per PR, from the version on the latest main,
+  and add a `CHANGELOG.md` entry.
+  Merging it tags `vX.Y.Z` and publishes a GitHub Release once CI passes.
 - `standards/` holds the engineering standards for every ideaSquared repo (see `standards/README.md`); change a rule by PR here.
 
 ## Logging
