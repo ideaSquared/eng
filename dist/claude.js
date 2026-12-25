@@ -8,7 +8,7 @@ const PACKAGE = fileURLToPath(new URL('..', import.meta.url));
 const FILE = 'ideasquared.md';
 const MARKER = '.installed-by-eng';
 // Skills that apply in every repo, by folder name in eng's own .claude/skills.
-export const SHARED_SKILLS = ['logging'];
+export const SHARED_SKILLS = ['logging', 'public-claims-check'];
 export const claudeDir = () => process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude');
 const read = (path) => (existsSync(path) ? readFileSync(path, 'utf8') : undefined);
 const skillPaths = (dir, name) => ({ from: join(PACKAGE, '.claude', 'skills', name), to: join(dir, 'skills', name) });

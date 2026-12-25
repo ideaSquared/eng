@@ -3,6 +3,13 @@
 All notable changes to this project are documented here, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 format. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-25
+
+### Added
+
+- `eng claude` also installs the `public-claims-check` skill, which checks public copy for claims that need evidence,
+  softening or cutting.
+
 ## [0.3.2] - 2026-12-25
 
 ### Changed
