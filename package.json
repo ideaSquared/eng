@@ -1,6 +1,6 @@
 {
   "name": "@ideasquared/eng",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "license": "MIT",
   "description": "One command to set up and update an ideaSquared developer machine.",
@@ -37,7 +37,9 @@
   },
   "files": [
     "dist",
-    "src"
+    "src",
+    "claude",
+    ".claude/skills/logging"
   ],
   "dependencies": {
     "ink": "8.0.0",

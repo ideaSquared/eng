@@ -90,6 +90,16 @@ Logs and runs list ads, agent-idea, creatrgrid, ideasquared-bot and pairflix; ag
 
 The palette lives in `src/theme.ts`.
 
+## Claude Code
+
+`eng setup` and `eng update` give everyone's Claude Code the same instructions and skills (`eng claude` does only that):
+
+- [`claude/ideasquared.md`](claude/ideasquared.md) is copied to `~/.claude/rules/ideasquared.md`, which Claude Code loads in every
+  project. Your own `~/.claude/CLAUDE.md` is never changed.
+- The shared skills (now `logging`) are copied to `~/.claude/skills`. If you have your own skill with that name, yours is kept.
+- eng overwrites its copies on every update, so change them by PR here.
+- `CLAUDE_CONFIG_DIR` is used instead of `~/.claude` when it is set. Claude Code in the cloud does not read these files.
+
 ## Commands
 
 ```bash
@@ -99,6 +109,7 @@ eng update                   # update ship, idea and eng; pull every clean repo 
 eng doctor                   # check what is missing or out of date
 eng --version                # print the installed version
 eng theme                    # install the ideaSquared terminal skin and prompt
+eng claude                   # install the shared Claude Code instructions and skills
 eng shell [--production]     # a prompt for short commands: deploy, logs, runs, ops
 eng ops                      # list the products eng can run ops commands for, and their environments
 eng ops <product>            # list a product's ops commands (a numbered picker in a terminal)

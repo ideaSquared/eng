@@ -3,6 +3,13 @@
 All notable changes to this project are documented here, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 format. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-25
+
+### Added
+
+- `eng claude` installs the instructions and skills every ideaSquared Claude Code shares. `eng setup` runs it,
+  `eng update` keeps them current, and `eng doctor` warns when they are missing or out of date.
+
 ## [0.2.0] - 2026-12-25
 
 ### Added
