@@ -9,6 +9,7 @@ export const REPOS = [
     'ideasquared-bot',
     'ideasquared-website',
     'pairflix',
+    'render-queue',
     'shipper',
     'social-generator',
     'social-publisher',
