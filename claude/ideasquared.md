@@ -23,6 +23,7 @@ reason. A rule that must never be broken belongs in CI or a branch rule instead.
 - In the description, say what you ran, what you saw and what you could not check.
 - See your PR through: fix failing checks, conflicts and the review comments that hold up. Leave changes of design or scope to the
   author. After three failed attempts at the same problem, stop and say what you tried, because the approach is probably wrong.
+- Several of our repos are public, so keep secrets, personal data and unreleased plans out of commits, pull requests and comments.
 - Leave merging to a person unless they ask you to, because a merge can publish a release or deploy to production.
 
 ## Versions
