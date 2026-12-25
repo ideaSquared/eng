@@ -3,6 +3,14 @@
 All notable changes to this project are documented here, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 format. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-12-25
+
+### Changed
+
+- CI fails a pull request that does not raise the version.
+- The shared Claude instructions leave the version alone in repos where a tool sets it, and say that a repo's own
+  `CLAUDE.md` wins.
+
 ## [0.3.0] - 2026-12-25
 
 ### Added

@@ -4,6 +4,8 @@
 in ideaSquared/eng. Keep it short: only rules that hold in every repo and that Claude cannot see from the code, each with its
 reason. A rule that must never be broken belongs in CI or a branch rule instead. -->
 
+These are defaults. Where a repo's own `CLAUDE.md` says something different, follow the repo.
+
 ## How we work
 
 - Say what you are assuming. Ask when the answer would change what you build; otherwise take the obvious default and say which.
@@ -29,7 +31,8 @@ reason. A rule that must never be broken belongs in CI or a branch rule instead.
 ## Versions
 
 Every PR bumps the version by Semantic Versioning, in any repo or package that has one, because our release workflows publish a
-version only once.
+version only once. The exception is a repo where a tool sets the version, such as release-please in adopt-dont-shop or the pull
+request title in creatrgrid: there a bump by hand breaks the release, so only get the title right.
 
 - Major for a breaking change (minor while below 1.0.0), minor for a feature, patch for everything else, docs and CI included.
 - Bump once per PR, by its largest change, from the version on the latest main. In a monorepo, bump only the packages that changed.
