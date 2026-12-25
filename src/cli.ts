@@ -20,6 +20,7 @@ import {
   type Result,
   type Run,
 } from './checks.ts';
+import { checkClaude, claudeDir, installClaude } from './claude.ts';
 import type { Action } from './menu.ts';
 import {
   depsSteps,
@@ -51,6 +52,7 @@ const HELP = `eng: set up and update an ideaSquared developer machine
   eng update                   update ship, idea and eng, pull every clean repo on its default branch
   eng doctor                   check what is missing or out of date, and your ops access per product
   eng theme                    install the ideaSquared terminal skin and prompt
+  eng claude                   install the instructions and skills every ideaSquared Claude Code shares
   eng --version                print the eng version
   eng shell [--production]     a prompt for short commands: deploy, logs, runs, ops (type help inside)
   eng ops                      list the products whose ops commands eng can run
@@ -254,6 +256,13 @@ const selfUpdate = async (): Promise<boolean> => {
   return stale.includes(`${ORG}/eng`);
 };
 
+// Run by the eng just installed, because this process may still be the version before it.
+const installSharedClaude = (): boolean => {
+  console.log('\n→ Installing the shared Claude instructions and skills');
+  const env = { ...process.env, ENG_NO_UPDATE: '1' };
+  return spawn(installedEng(), ['claude'], { stdio: 'inherit', env }).status === 0;
+};
+
 const doctor = (dir: string): number => {
   const repoResults: Result[] = REPOS.map((name) =>
     existsSync(join(dir, name, '.git'))
@@ -265,7 +274,14 @@ const doctor = (dir: string): number => {
   const opsResults = token === undefined ? [] : checkOpsAccess((_command, args) => opsGh(token, args), opsTokenFromEnv(), OPS_PRODUCTS);
   const globals = globalCliResults();
   const tools = [...TOOLS, pythonTool(pythonCommand(windows))].map((t) => globals.find((g) => g.name === t.command) ?? checkTool(t, run));
-  const { lines, ok } = formatResults([...tools, ...globals.filter((g) => !TOOLS.some((t) => t.command === g.name)), login, ...opsResults, ...repoResults]);
+  const { lines, ok } = formatResults([
+    ...tools,
+    ...globals.filter((g) => !TOOLS.some((t) => t.command === g.name)),
+    login,
+    checkClaude(claudeDir()),
+    ...opsResults,
+    ...repoResults,
+  ]);
   console.log(lines.join('\n'));
   console.log(ok ? '\nAll required tools are ready.' : '\nSome required tools are missing. Follow the fixes above.');
   return ok ? 0 : 1;
@@ -289,6 +305,7 @@ const setup = async (dir: string): Promise<number> => {
     );
   }
   if (!(await installGlobals())) return 1;
+  const claudeOk = installSharedClaude();
 
   mkdirSync(dir, { recursive: true });
   const actions = REPOS.map((name) => planRepo(repoState(dir, name)));
@@ -310,11 +327,12 @@ const setup = async (dir: string): Promise<number> => {
     console.log('');
     await installTheme(dir);
   }
-  return installed ? status : 1;
+  return installed && claudeOk ? status : 1;
 };
 
 const update = async (dir: string): Promise<number> => {
   const globalsOk = await installGlobals();
+  const claudeOk = !globalsOk || installSharedClaude();
   const actions = REPOS.map((name) => planRepo(repoState(dir, name)));
   const reposOk = actions
     .map((a) => {
@@ -336,7 +354,7 @@ const update = async (dir: string): Promise<number> => {
     .every(Boolean);
   console.log('');
   const status = doctor(dir);
-  return globalsOk && reposOk ? status : 1;
+  return globalsOk && claudeOk && reposOk ? status : 1;
 };
 
 const OWN_COMMANDS = ['update', 'doctor', 'theme'];
@@ -470,6 +488,10 @@ const runCommand = (command: string, dir: string, env: Environment, args: string
   if (command === 'update') return update(dir);
   if (command === 'doctor') return doctor(dir);
   if (command === 'theme') return installTheme(dir);
+  if (command === 'claude') {
+    console.log(installClaude(claudeDir()).join('\n'));
+    return 0;
+  }
   if (command === 'shell') return shell(env);
   return undefined;
 };

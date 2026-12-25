@@ -8,6 +8,7 @@ import { createInterface } from 'node:readline';
 import { parseArgs, promisify } from 'node:util';
 import { chooseAction } from "./app.js";
 import { BASE_TOOLS, parseScopes, checkGitHubLogin, checkOpsAccess, checkTool, formatResults, OPS_TOKEN_URL, pythonTool, TOOLS, } from "./checks.js";
+import { checkClaude, claudeDir, installClaude } from "./claude.js";
 import { depsSteps, GLOBAL_CLIS, GLOBAL_PACKAGES, GLOBAL_REPOS, ORG, planRepo, pythonCommand, REPOS, runDepsSteps, venvPython, } from "./repos.js";
 import { listNames, parseLsRemote, shouldCheck, staleRepos } from "./self-update.js";
 import { reclaimTerminal, releaseTerminal, spawn } from "./exec.js";
@@ -25,6 +26,7 @@ const HELP = `eng: set up and update an ideaSquared developer machine
   eng update                   update ship, idea and eng, pull every clean repo on its default branch
   eng doctor                   check what is missing or out of date, and your ops access per product
   eng theme                    install the ideaSquared terminal skin and prompt
+  eng claude                   install the instructions and skills every ideaSquared Claude Code shares
   eng --version                print the eng version
   eng shell [--production]     a prompt for short commands: deploy, logs, runs, ops (type help inside)
   eng ops                      list the products whose ops commands eng can run
@@ -194,6 +196,12 @@ const selfUpdate = async () => {
     console.log(paint(PALETTE.success, '✓ Up to date'));
     return stale.includes(`${ORG}/eng`);
 };
+// Run by the eng just installed, because this process may still be the version before it.
+const installSharedClaude = () => {
+    console.log('\n→ Installing the shared Claude instructions and skills');
+    const env = { ...process.env, ENG_NO_UPDATE: '1' };
+    return spawn(installedEng(), ['claude'], { stdio: 'inherit', env }).status === 0;
+};
 const doctor = (dir) => {
     const repoResults = REPOS.map((name) => existsSync(join(dir, name, '.git'))
         ? { name: `repo ${name}`, ok: true, required: false, detail: 'cloned' }
@@ -203,7 +211,14 @@ const doctor = (dir) => {
     const opsResults = token === undefined ? [] : checkOpsAccess((_command, args) => opsGh(token, args), opsTokenFromEnv(), OPS_PRODUCTS);
     const globals = globalCliResults();
     const tools = [...TOOLS, pythonTool(pythonCommand(windows))].map((t) => globals.find((g) => g.name === t.command) ?? checkTool(t, run));
-    const { lines, ok } = formatResults([...tools, ...globals.filter((g) => !TOOLS.some((t) => t.command === g.name)), login, ...opsResults, ...repoResults]);
+    const { lines, ok } = formatResults([
+        ...tools,
+        ...globals.filter((g) => !TOOLS.some((t) => t.command === g.name)),
+        login,
+        checkClaude(claudeDir()),
+        ...opsResults,
+        ...repoResults,
+    ]);
     console.log(lines.join('\n'));
     console.log(ok ? '\nAll required tools are ready.' : '\nSome required tools are missing. Follow the fixes above.');
     return ok ? 0 : 1;
@@ -226,6 +241,7 @@ const setup = async (dir) => {
     }
     if (!(await installGlobals()))
         return 1;
+    const claudeOk = installSharedClaude();
     mkdirSync(dir, { recursive: true });
     const actions = REPOS.map((name) => planRepo(repoState(dir, name)));
     const cloned = actions
@@ -246,10 +262,11 @@ const setup = async (dir) => {
         console.log('');
         await installTheme(dir);
     }
-    return installed ? status : 1;
+    return installed && claudeOk ? status : 1;
 };
 const update = async (dir) => {
     const globalsOk = await installGlobals();
+    const claudeOk = !globalsOk || installSharedClaude();
     const actions = REPOS.map((name) => planRepo(repoState(dir, name)));
     const reposOk = actions
         .map((a) => {
@@ -271,7 +288,7 @@ const update = async (dir) => {
         .every(Boolean);
     console.log('');
     const status = doctor(dir);
-    return globalsOk && reposOk ? status : 1;
+    return globalsOk && claudeOk && reposOk ? status : 1;
 };
 const OWN_COMMANDS = ['update', 'doctor', 'theme'];
 // Runs one routed command from the shell. eng's own commands run in this process, as in the menu; anything else
@@ -406,6 +423,10 @@ const runCommand = (command, dir, env, args = []) => {
         return doctor(dir);
     if (command === 'theme')
         return installTheme(dir);
+    if (command === 'claude') {
+        console.log(installClaude(claudeDir()).join('\n'));
+        return 0;
+    }
     if (command === 'shell')
         return shell(env);
     return undefined;
