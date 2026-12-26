@@ -3,6 +3,13 @@
 All notable changes to this project are documented here, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 format. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.4.1] - 2026-12-26
+
+### Fixed
+
+- `eng ops` without a terminal now fails with a message that names `--yes` instead of waiting for input. Production is
+  still never skipped with `--yes`.
+
 ## [0.4.0] - 2026-12-25
 
 ### Added

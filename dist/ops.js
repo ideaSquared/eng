@@ -372,6 +372,12 @@ const executeCommand = async (target, command, words, deps) => {
         note(p('warning', `No preview available for ${command.id}.`));
     }
     const confirmation = confirmationFor(environment, product.name, command.id, yes);
+    if (confirmation && !deps.interactive) {
+        deps.err(confirmation.kind === 'typed'
+            ? `${command.id} on ${product.name} production needs you to type the product name in a terminal; --yes does not skip it. Nothing was run.`
+            : `${command.id} on ${product.name} needs confirmation and there is no terminal. Pass --yes to run it. Nothing was run.`);
+        return 1;
+    }
     if (confirmation) {
         if (confirmation.kind === 'typed')
             note(p('danger', confirmation.warning));

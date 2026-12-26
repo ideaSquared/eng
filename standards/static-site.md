@@ -112,7 +112,7 @@ Check: `jq '.vars, .secrets' wrangler.jsonc` are null; `grep -rniE '(api[_-]?key
 
 ## Current gaps
 
-No SITE MUST gaps found by the Consistency sweep of 2026-12-08 (SITE-04 and SITE-15 not checked against live URLs).
+No SITE MUST gaps found by the Consistency sweep of 2026-12-22 (SITE-04 and SITE-15 not checked against live URLs).
 ideasquared-website is served by Cloudflare Workers static assets.
 
 Open question: CF-18 and SITE-17 say `deploy.yml@v1`, but agent-idea and ideasquared-website pin shipper to a SHA

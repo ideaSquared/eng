@@ -314,7 +314,7 @@ describe('running ops commands end to end, with the real client', () => {
   });
 
   it('previews a write, asks, then runs on y', async () => {
-    const h = harness(['y']);
+    const h = harness(['y'], { interactive: true });
     expect(await runOps(['creatrgrid', 'accounts.resync', 'acct_1'], h.deps)).toBe(0);
     expect(runCalls(h)).toEqual(['preview', 'run']);
     expect(h.asked).toEqual(['Run accounts.resync on creatrgrid staging? [y/N] ']);
@@ -325,11 +325,27 @@ describe('running ops commands end to end, with the real client', () => {
 
   it('aborts without running on n, or when input closes', async () => {
     for (const answer of ['n', '', undefined]) {
-      const h = harness([answer]);
+      const h = harness([answer], { interactive: true });
       expect(await runOps(['creatrgrid', 'accounts.resync', 'acct_1'], h.deps)).toBe(1);
       expect(runCalls(h)).toEqual(['preview']);
       expect(h.out.join('\n')).toContain('Aborted');
     }
+  });
+
+  it('without a terminal, fails naming --yes instead of asking, and runs nothing', async () => {
+    const h = harness(['y']);
+    expect(await runOps(['creatrgrid', 'accounts.resync', 'acct_1'], h.deps)).toBe(1);
+    expect(h.asked).toEqual([]);
+    expect(h.err.join('\n')).toContain('Pass --yes');
+    expect(runCalls(h)).toEqual(['preview']);
+  });
+
+  it('without a terminal, production is refused even with --yes', async () => {
+    const h = harness(['creatrgrid']);
+    expect(await runOps(['creatrgrid', 'accounts.resync', 'acct_1', '--env', 'production', '--yes'], h.deps)).toBe(1);
+    expect(h.asked).toEqual([]);
+    expect(h.err.join('\n')).toContain('in a terminal');
+    expect(runCalls(h)).toEqual(['preview']);
   });
 
   it('skips the staging question with --yes but still previews', async () => {
@@ -340,28 +356,28 @@ describe('running ops commands end to end, with the real client', () => {
   });
 
   it('says there is no preview for a write without dryRun, then confirms', async () => {
-    const h = harness(['y']);
+    const h = harness(['y'], { interactive: true });
     expect(await runOps(['creatrgrid', 'cache', 'purge'], h.deps)).toBe(0);
     expect(h.out.join('\n')).toContain('No preview available for cache.purge.');
     expect(runCalls(h)).toEqual(['run']);
   });
 
   it('needs the product typed on production, and --yes does not skip it', async () => {
-    const wrong = harness(['yes']);
+    const wrong = harness(['yes'], { interactive: true });
     expect(await runOps(['creatrgrid', 'accounts.resync', 'acct_1', '--env', 'production', '--yes'], wrong.deps)).toBe(1);
     expect(runCalls(wrong)).toEqual(['preview']);
     expect(wrong.asked).toEqual(['Type creatrgrid to continue: ']);
     expect(wrong.out.join('\n')).toContain('ops creatrgrid · production');
     expect(wrong.out.join('\n')).toContain('PRODUCTION');
 
-    const right = harness(['creatrgrid']);
+    const right = harness(['creatrgrid'], { interactive: true });
     expect(await runOps(['creatrgrid', 'accounts.resync', 'acct_1', '--env', 'production', '--yes'], right.deps)).toBe(0);
     expect(runCalls(right)).toEqual(['preview', 'run']);
     expect(right.calls[0]?.path).toBe('/prod/catalog');
   });
 
   it('uses ENG_ENV as the environment when --env is absent', async () => {
-    const h = harness(['creatrgrid'], { env: { ENG_ENV: 'production', ENG_OPS_URL_CREATRGRID_PRODUCTION: 'https://ops.test/prod' } });
+    const h = harness(['creatrgrid'], { interactive: true, env: { ENG_ENV: 'production', ENG_OPS_URL_CREATRGRID_PRODUCTION: 'https://ops.test/prod' } });
     expect(await runOps(['creatrgrid', 'accounts.resync', 'acct_1'], h.deps)).toBe(0);
     expect(h.asked).toEqual(['Type creatrgrid to continue: ']);
   });

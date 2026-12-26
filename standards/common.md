@@ -251,7 +251,7 @@ Check: a workflow uses `ossf/scorecard-action` (SHA-pinned) with `schedule:`.
 
 ## Current gaps
 
-MUST gaps from the Consistency sweep of 2026-12-08 (default branches). "PR" means a `chore(standards)` PR is open
+MUST gaps from the Consistency sweep of 2026-12-22 (default branches). "PR" means a `chore(standards)` PR is open
 and closes it. SHOULD gaps are not listed here.
 
 | Repo                | Rule ID    | What is missing                                                                  |
@@ -266,12 +266,15 @@ and closes it. SHOULD gaps are not listed here.
 | ideasquared-website | COMMON-27  | Dependabot security updates are disabled, so no update PRs (needs a person)      |
 | ideasquared-website | COMMON-30  | no ruleset on `main` (needs a person)                                            |
 | ideasquared-website | COMMON-32  | secret scanning and push protection are disabled (needs a person)                |
+| creatrgrid          | COMMON-31  | `.env.e2e` and `.env.staging` are tracked; public values only; see PR body       |
+| shipper             | COMMON-16  | `deploy.yml`, `gate.yml`, `report.yml` lack workflow-level concurrency; see PR body |
 | shipper             | COMMON-18  | no required status checks (needs a person)                                       |
 | shipper             | COMMON-30  | no ruleset applies to `main` (needs a person)                                    |
 | shipper             | COMMON-32  | secret scanning push protection is disabled (needs a person)                     |
 | eng                 | COMMON-18  | no required status checks (needs a person)                                       |
 | eng                 | COMMON-30  | no ruleset applies to `main` (needs a person)                                    |
 | eng                 | COMMON-32  | secret scanning push protection is disabled (needs a person)                     |
+| creatrgrid          | COMMON-18/30/32 | not checkable: the rules API returns 403 on its plan (needs a person)      |
 | pairflix            | COMMON-10  | oxlint, no ESLint flat config (needs a person: adopt ESLint or amend the rule)   |
 | pairflix            | COMMON-32  | secret scanning push protection is disabled (needs a person)                     |
 | adopt-dont-shop     | COMMON-15  | `ci.yml` does not run on push to `main`; `ship.yml` dispatches it per deploy (deliberate; needs a decision) |
