@@ -3,6 +3,52 @@
 All notable changes to this project are documented here, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 format. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-25
+
+### Added
+
+- `eng claude` also installs the `public-claims-check` skill, which checks public copy for claims that need evidence,
+  softening or cutting.
+
+## [0.3.2] - 2026-12-25
+
+### Changed
+
+- The shared Claude instructions no longer say that adopt-dont-shop uses release-please. Pull request titles set its version.
+
+## [0.3.1] - 2026-12-25
+
+### Changed
+
+- CI fails a pull request that does not raise the version.
+- The shared Claude instructions leave the version alone in repos where a tool sets it, and say that a repo's own
+  `CLAUDE.md` wins.
+
+## [0.3.0] - 2026-12-25
+
+### Added
+
+- `eng claude` installs the instructions and skills every ideaSquared Claude Code shares. `eng setup` runs it,
+  `eng update` keeps them current, and `eng doctor` warns when they are missing or out of date.
+
+## [0.2.0] - 2026-12-25
+
+### Added
+
+- render-queue, social-publisher and social-generator, with its Python requirements.
+- agent-idea in the menu, for logs and runs.
+- `eng doctor` finds stale global copies of `ship`, `idea` and `eng`.
+
+### Changed
+
+- Every PR bumps the version, and merging it publishes a release.
+
+### Fixed
+
+- Colour is off for pipes and `NO_COLOR`.
+- A half-made `.venv` is repaired, and Python packages are skipped when `python3` has no venv module.
+- The installers put the pnpm global bin first on PATH and remove stale pnpm 10 shims.
+
 ## [0.1.0] - 2026-11-22
 
 ### Added

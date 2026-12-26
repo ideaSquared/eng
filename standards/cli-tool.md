@@ -59,15 +59,15 @@ Check: `NO_COLOR=1 node dist/cli.js --help | grep -c $'\e\['` is 0.
 
 ## Versions and releases
 
-**CLI-12** · MUST · `package.json` `version` follows SemVer and is bumped in the release PR; each release has an
-annotated tag `vX.Y.Z` and a GitHub Release whose notes are generated from the Conventional Commits since the last
+**CLI-12** · MUST · `package.json` `version` follows SemVer and is bumped in every PR; merging to main
+releases it once CI passes, with an annotated tag `vX.Y.Z` and a GitHub Release whose notes are generated from the Conventional Commits since the last
 tag. [L5][S7]
 Check: `gh release view v$(jq -r .version package.json)` exists.
 
 **CLI-13** · MUST · Consumers that track a moving major tag (`v1`) only get compatible changes: a commit marked
 breaking (`type!:` or a `BREAKING CHANGE:` footer) never moves the major tag and ships as the next major. [L5]
 Check: before moving `vN`, the release workflow scans every commit in `vN..<new sha>`, not only the pushed ones, and
-refuses on a breaking one (as shipper's `release.yml` `verify` job does).
+refuses on a breaking one (as shipper's `move-v1.yml` `verify` job does).
 
 **CLI-14** · SHOULD · `CHANGELOG.md` in Keep a Changelog format, updated in each release PR (release-please or
 changesets can write it). [L6]

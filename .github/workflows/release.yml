@@ -1,7 +1,7 @@
 name: Release
 
 # Tags and publishes a GitHub Release when package.json carries a version that has no release yet.
-# Bump `version` in the release PR; merging it releases once CI has passed for that exact commit.
+# Every PR bumps `version`; merging it releases once CI has passed for that exact commit.
 # Notes are generated from the merged pull requests since the previous release.
 on:
   workflow_run:

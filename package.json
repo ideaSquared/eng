@@ -1,6 +1,6 @@
 {
   "name": "@ideasquared/eng",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "private": true,
   "license": "MIT",
   "description": "One command to set up and update an ideaSquared developer machine.",
@@ -19,17 +19,17 @@
     "hooks:install": "husky"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
-    "@types/node": "^24.19.4",
+    "@types/node": "^24.19.5",
     "@types/react": "19.3.3",
-    "eslint": "^10.15.0",
+    "eslint": "^10.17.0",
     "husky": "^9.1.7",
     "ink-testing-library": "4.0.0",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.3",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.74.0",
+    "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"
   },
   "bin": {
@@ -37,7 +37,10 @@
   },
   "files": [
     "dist",
-    "src"
+    "src",
+    "claude",
+    ".claude/skills/logging",
+    ".claude/skills/public-claims-check"
   ],
   "dependencies": {
     "ink": "8.0.0",
