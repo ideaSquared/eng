@@ -3,6 +3,13 @@
 All notable changes to this project are documented here, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 format. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.4.2] - 2026-12-26
+
+### Fixed
+
+- When several PRs merge close together, each version gets its tag and GitHub Release. GitHub could cancel the CI or
+  Release run of one in the middle, which left that version unreleased.
+
 ## [0.4.1] - 2026-12-26
 
 ### Fixed
