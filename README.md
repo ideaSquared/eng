@@ -211,7 +211,10 @@ eng ops find resync                             # which command does that? searc
   in the header line, production in red.
 - A write with a preview shows it first. Staging then asks `Run <id> on <product> staging? [y/N]` (`--yes` skips it).
   Production asks you to type the product name, and `--yes` never skips that. A write with no preview says so first.
-- `--json-output` prints the raw JSON result on stdout (header and notes go to stderr).
+- `--json-output` prints the raw JSON result on stdout (header, preview and notes go to stderr).
+- eng can ask when stdin and stderr are a terminal, so `> result.json` and `| jq` still ask. If stdout is redirected,
+  the preview and warning that go with the question move to stderr. With no terminal to ask on (CI, piped input), a
+  production write is refused.
 - Product URLs are in `src/ops.ts`. Point one anywhere, with no release, via `ENG_OPS_URL_<PRODUCT>_<ENV>`, for
   example `ENG_OPS_URL_PAIRFLIX_STAGING=http://localhost:8787/api/ops`. A product with no URL is listed as not
   deployed yet.

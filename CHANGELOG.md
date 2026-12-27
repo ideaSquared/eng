@@ -3,6 +3,14 @@
 All notable changes to this project are documented here, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 format. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.4.3] - 2026-12-27
+
+### Fixed
+
+- `eng ops` writes, production included, no longer refuse with "no terminal" when stdout goes to a file or to `jq`:
+  eng now asks, on stderr. It still refuses when stdin or stderr is not a terminal.
+- `eng ops ... --json-output` no longer puts a write's preview on stdout, which now holds only the result.
+
 ## [0.4.2] - 2026-12-26
 
 ### Fixed

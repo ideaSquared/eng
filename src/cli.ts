@@ -39,7 +39,7 @@ import { listNames, parseLsRemote, shouldCheck, staleRepos, type Shas } from './
 import { reclaimTerminal, releaseTerminal, spawn } from './exec.ts';
 import { banner, complete, prompt, route, type ShellState } from './shell.ts';
 import { CONFIRM_PROMPT, isProductionConfirmed, productionWarning, resolveEnvironment, type Environment } from './session.ts';
-import { colour, OPS_PRODUCTS, plain, runOps, type OpsCredential } from './ops.ts';
+import { colour, OPS_PRODUCTS, plain, runOps, terminals, type OpsCredential } from './ops.ts';
 import { checkGlobalCli, foldersWith, isRunnable } from './shims.ts';
 import { installTheme } from './skin.ts';
 import { paint, PALETTE } from './theme.ts';
@@ -474,7 +474,7 @@ const ops = async (argv: string[]): Promise<number> => {
       ask,
       out: (line) => console.log(line),
       err: (line) => console.error(line),
-      interactive: Boolean(process.stdin.isTTY && process.stdout.isTTY),
+      ...terminals(process),
       paint: process.stdout.isTTY && !process.env.NO_COLOR ? colour : plain,
     });
   } finally {

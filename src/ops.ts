@@ -349,6 +349,15 @@ export const NOT_SIGNED_IN = 'Not signed in to GitHub. Run: gh auth login (or en
 
 // ---- the flow ------------------------------------------------------------------------------------------------
 
+type Stream = { isTTY?: boolean };
+
+// A person can be asked when they can type (stdin) and see the question (prompts go to stderr). Where stdout goes does
+// not matter for that: `eng ops ... --json-output > file` and `... | jq` still have someone to ask.
+export const terminals = (streams: { stdin: Stream; stdout: Stream; stderr: Stream }): { interactive: boolean; outIsTerminal: boolean } => ({
+  interactive: Boolean(streams.stdin.isTTY && streams.stderr.isTTY),
+  outIsTerminal: Boolean(streams.stdout.isTTY),
+});
+
 export type OpsDeps = {
   env: Env;
   fetch?: Fetch;
@@ -360,7 +369,10 @@ export type OpsDeps = {
   ask: (prompt: string) => Promise<string | undefined>;
   out: (line: string) => void;
   err: (line: string) => void;
+  // Someone can be asked a question and see it: see terminals().
   interactive: boolean;
+  // stdout is on screen, not a file or a pipe.
+  outIsTerminal: boolean;
   paint: Painter;
 };
 
@@ -440,8 +452,11 @@ const executeCommand = async (target: Target, command: Command, words: readonly 
   const { product, environment, url, token, yes, jsonOutput } = target;
   const p = deps.paint;
   const args = parseArgs(command, words);
-  // Human lines go to stderr under --json-output, so stdout is only the JSON result.
-  const note = jsonOutput ? deps.err : deps.out;
+  const confirmation = command.kind === 'read' ? undefined : confirmationFor(environment, product.name, command.id, yes);
+  // Human lines go to stderr under --json-output, so stdout is only the JSON result. They also go there when a question
+  // is coming and stdout is redirected, so the person sees the preview and warning they are answering.
+  const aside = jsonOutput || (confirmation !== undefined && deps.interactive && !deps.outIsTerminal);
+  const note = aside ? deps.err : deps.out;
   const show = (response: InvokeResponse) => deps.out(jsonOutput ? JSON.stringify(response.result, null, 2) : formatResponse(response, p).join('\n'));
   const call = (mode: 'run' | 'preview') => invoke(url, token, { command: command.id, args, mode }, deps.fetch);
 
@@ -452,11 +467,11 @@ const executeCommand = async (target: Target, command: Command, words: readonly 
   }
   if (command.dryRun) {
     note(p('warning', 'Preview (nothing has changed yet):'));
-    show(await call('preview'));
+    // The preview is never the result, so it is never JSON on stdout.
+    note(formatResponse(await call('preview'), p).join('\n'));
   } else {
     note(p('warning', `No preview available for ${command.id}.`));
   }
-  const confirmation = confirmationFor(environment, product.name, command.id, yes);
   if (confirmation && !deps.interactive) {
     deps.err(
       confirmation.kind === 'typed'
@@ -592,7 +607,8 @@ export const runOps = async (argv: readonly string[], deps: OpsDeps): Promise<nu
       return 0;
     }
     deps.out(formatHeader(product.name, route.environment, undefined, p));
-    if (!deps.interactive) {
+    // The picker lists commands on stdout, so it needs that on screen too.
+    if (!deps.interactive || !deps.outIsTerminal) {
       deps.out(formatCatalog(catalog, p).join('\n'));
       return 0;
     }
