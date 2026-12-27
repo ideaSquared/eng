@@ -14,7 +14,7 @@ import { listNames, parseLsRemote, shouldCheck, staleRepos } from "./self-update
 import { reclaimTerminal, releaseTerminal, spawn } from "./exec.js";
 import { banner, complete, prompt, route } from "./shell.js";
 import { CONFIRM_PROMPT, isProductionConfirmed, productionWarning, resolveEnvironment } from "./session.js";
-import { colour, OPS_PRODUCTS, plain, runOps } from "./ops.js";
+import { colour, OPS_PRODUCTS, plain, runOps, terminals } from "./ops.js";
 import { checkGlobalCli, foldersWith, isRunnable } from "./shims.js";
 import { installTheme } from "./skin.js";
 import { paint, PALETTE } from "./theme.js";
@@ -404,7 +404,7 @@ const ops = async (argv) => {
             ask,
             out: (line) => console.log(line),
             err: (line) => console.error(line),
-            interactive: Boolean(process.stdin.isTTY && process.stdout.isTTY),
+            ...terminals(process),
             paint: process.stdout.isTTY && !process.env.NO_COLOR ? colour : plain,
         });
     }

@@ -25,6 +25,7 @@ import {
   runLine,
   runOps,
   searchWords,
+  terminals,
   type OpsDeps,
 } from '../src/ops.ts';
 
@@ -254,6 +255,7 @@ const harness = (
     teams?: string[] | undefined;
     env?: Record<string, string>;
     interactive?: boolean;
+    outIsTerminal?: boolean;
     failWith?: Response;
   } = {},
 ): Harness => {
@@ -288,6 +290,7 @@ const harness = (
     out: (line) => out.push(line),
     err: (line) => err.push(line),
     interactive: options.interactive ?? false,
+    outIsTerminal: options.outIsTerminal ?? true,
     paint: plain,
   };
   return { deps, out, err, asked, calls };
@@ -433,6 +436,65 @@ describe('running ops commands end to end, with the real client', () => {
     const h = harness([''], { interactive: true });
     expect(await runOps(['creatrgrid'], h.deps)).toBe(0);
     expect(runCalls(h)).toEqual([]);
+  });
+});
+
+describe('where the person can be asked', () => {
+  const tty = { isTTY: true };
+  const notTty = {};
+  const resync = ['creatrgrid', 'accounts.resync', 'acct_1', '--env', 'production', '--yes'];
+  const json = [...resync, '--json-output'];
+  const on = (stdin: object, stdout: object, stderr: object) => terminals({ stdin, stdout, stderr });
+
+  it('asks on production in a terminal, with the preview on stdout', async () => {
+    const h = harness(['creatrgrid'], on(tty, tty, tty));
+    expect(await runOps(resync, h.deps)).toBe(0);
+    expect(h.asked).toEqual(['Type creatrgrid to continue: ']);
+    expect(h.out.join('\n')).toContain('preview done');
+    expect(runCalls(h)).toEqual(['preview', 'run']);
+  });
+
+  it('asks on production with stdout redirected, and stdout is only the JSON result', async () => {
+    const h = harness(['creatrgrid'], on(tty, notTty, tty));
+    expect(await runOps(json, h.deps)).toBe(0);
+    expect(h.asked).toEqual(['Type creatrgrid to continue: ']);
+    expect(JSON.parse(h.out.join('\n'))).toEqual({ accountId: 'acct_1', did: 'run' });
+    expect(h.err.join('\n')).toContain('preview done');
+    expect(h.err.join('\n')).toContain('PRODUCTION');
+  });
+
+  it('keeps the preview and warning on screen with stdout redirected and no --json-output', async () => {
+    const h = harness(['creatrgrid'], on(tty, notTty, tty));
+    expect(await runOps(resync, h.deps)).toBe(0);
+    expect(h.err.join('\n')).toContain('preview done');
+    expect(h.err.join('\n')).toContain('PRODUCTION');
+    expect(h.out).toHaveLength(1);
+    expect(h.out[0]).toContain('run done');
+  });
+
+  it('writes nothing to a redirected stdout when the answer is wrong', async () => {
+    const h = harness(['yes'], on(tty, notTty, tty));
+    expect(await runOps(json, h.deps)).toBe(1);
+    expect(h.out).toEqual([]);
+    expect(runCalls(h)).toEqual(['preview']);
+  });
+
+  it('refuses production with no terminal, piped stdin, or a prompt nobody would see', async () => {
+    for (const streams of [on(notTty, notTty, notTty), on(notTty, tty, tty), on(tty, tty, notTty)]) {
+      const h = harness(['creatrgrid'], streams);
+      expect(await runOps(json, h.deps)).toBe(1);
+      expect(h.asked).toEqual([]);
+      expect(h.out).toEqual([]);
+      expect(h.err.join('\n')).toContain('in a terminal; --yes does not skip it. Nothing was run.');
+      expect(runCalls(h)).toEqual(['preview']);
+    }
+  });
+
+  it('lists the commands without opening the picker when stdout is redirected', async () => {
+    const h = harness([], on(tty, notTty, tty));
+    expect(await runOps(['creatrgrid'], h.deps)).toBe(0);
+    expect(h.asked).toEqual([]);
+    expect(h.out.join('\n')).toContain('accounts.resync');
   });
 });
 
