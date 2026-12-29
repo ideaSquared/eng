@@ -160,11 +160,11 @@ Check: `.routes[].custom_domain == true` and `.workers_dev == false` at top leve
 
 ## Current gaps
 
-MUST gaps from the Consistency sweep of 2026-12-22. None open.
+MUST gaps from the Consistency sweep of 2026-12-29. None open.
 
 Closed since 2026-12-08: pairflix CF-10 (no `workers-types` left).
 
-Not checked: CF-23 and live CF-19 (live URLs), CF-24 in creatrgrid. agent-idea and ideasquared-bot have no staging
+Not checked: CF-23 outside creatrgrid, live CF-19 outside creatrgrid and ideasquared-bot, CF-24. agent-idea and ideasquared-bot have no staging
 environment; for internal tools that is a SHOULD gap (CF-06/07), not listed.
 
 Open question: CF-18 and SITE-17 say `deploy.yml@v1`, but agent-idea, ideasquared-bot, ideasquared-website, pairflix

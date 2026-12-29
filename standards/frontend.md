@@ -118,7 +118,7 @@ Check: the audit's report lists findings per heuristic.
 
 ## Current gaps
 
-Found by the Consistency sweep of 2026-12-22. UI-07, UI-14 and the live-page checks belong to the Monthly UI audit
+Updated by the Consistency sweep of 2026-12-29. UI-07, UI-14 and the live-page checks belong to the Monthly UI audit
 and were not checked.
 
 | Repo                | Rule  | Gap |
@@ -133,7 +133,6 @@ and were not checked.
 | pairflix            | UI-13 | about 524 colour or px literal lines outside the theme files |
 | pairflix            | UI-17 | not audited per page |
 | pairflix            | UI-18 | not audited per page |
-| adopt-dont-shop     | UI-05 | `:focus-visible` fix for Input, TextArea, DateInput, SelectInput (PR adopt-dont-shop#2576) |
 | adopt-dont-shop     | UI-12 | no Design System artifact linked from the README (needs a person) |
 | adopt-dont-shop     | UI-13 | colour and spacing literals remain (ratchet) |
 | adopt-dont-shop     | UI-17 | loading, empty and error states not audited per page |
@@ -144,4 +143,4 @@ and were not checked.
 Closed since 2026-11-24: UI-01, UI-04, UI-05, UI-08 in creatrgrid; UI-02, UI-09 and UI-10 in creatrgrid (PR
 creatrgrid#146); UI-01, UI-05 (TagInput, Textarea), UI-08, UI-09 (client) and UI-10 in pairflix; UI-05 in pairflix
 (PR pairflix#233); UI-08 and UI-10 in adopt-dont-shop; UI-09 in adopt-dont-shop (PR adopt-dont-shop#2472);
-UI-01 in ideasquared-website.
+UI-01 in ideasquared-website; UI-05 in adopt-dont-shop (PR adopt-dont-shop#2576).
