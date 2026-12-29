@@ -100,9 +100,10 @@ Check: `grep -rn 'wrangler deploy --dry-run' .github/workflows package.json` cov
 ## Deploy and health
 
 **CF-18** · MUST · Deploys go through shipper: `ship.yaml` at the root, the deploy job calls
-`ideaSquared/shipper/.github/workflows/deploy.yml@v1`, a `ship-rollback.yml` exists, and no workflow runs
+`ideaSquared/shipper/.github/workflows/deploy.yml` pinned to a full commit SHA with a version comment (COMMON-19), a
+`ship-rollback.yml` exists, and no workflow runs
 `wrangler deploy` or `wrangler pages deploy` directly. [C10]
-Check: `test -f ship.yaml`; `grep -rn 'shipper/.github/workflows/deploy.yml@v1' .github/workflows`;
+Check: `test -f ship.yaml`; `grep -rnE 'shipper/.github/workflows/deploy.yml@[0-9a-f]{40} # v' .github/workflows`;
 `grep -rnE 'wrangler (pages )?deploy( |$)' .github/workflows | grep -v dry-run` is empty.
 
 **CF-19** · MUST · Every API Worker serves an unauthenticated `GET /health` (liveness, 200 JSON) and, when it has a
@@ -167,6 +168,4 @@ Closed since 2026-12-08: pairflix CF-10 (no `workers-types` left).
 Not checked: CF-23 outside creatrgrid, live CF-19 outside creatrgrid and ideasquared-bot, CF-24. agent-idea and ideasquared-bot have no staging
 environment; for internal tools that is a SHOULD gap (CF-06/07), not listed.
 
-Open question: CF-18 and SITE-17 say `deploy.yml@v1`, but agent-idea, ideasquared-bot, ideasquared-website, pairflix
-and creatrgrid pin shipper to a SHA (with a CI check that the pins match). The rule and the repos disagree; the rule
-needs a decision (see COMMON-19).
+Owner decision, 2026-12-29: CF-18 and SITE-17 ask for shipper pinned to a commit SHA, as the repos already do.
