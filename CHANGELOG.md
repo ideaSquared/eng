@@ -3,6 +3,12 @@
 All notable changes to this project are documented here, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 format. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.4.4] - 2026-12-29
+
+### Changed
+
+- Standards: the "Current gaps" tables match the Consistency sweep of 2026-12-29.
+
 ## [0.4.3] - 2026-12-27
 
 ### Fixed

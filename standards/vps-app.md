@@ -177,13 +177,16 @@ Check: compose files use `secrets:` or `env_file:` paths, no literal secret valu
 
 ## Current gaps
 
-MUST gaps from the Consistency sweep of 2026-12-22 (adopt-dont-shop).
+MUST gaps from the Consistency sweep of 2026-12-29 (adopt-dont-shop).
 
 | Repo            | Rule ID | What is missing                                                                  |
 | --------------- | ------- | -------------------------------------------------------------------------------- |
 | adopt-dont-shop | VPS-22  | no manual restore drill logged yet (first due 2026-12-31; needs a person)        |
 | adopt-dont-shop | VPS-25  | `ship.yaml` has no `production` environment or `requires: [staging]` (needs a person) |
 | adopt-dont-shop | VPS-28  | `uptime.yml` cron is commented out until production exists (needs a person)      |
-| adopt-dont-shop | VPS-13/14 | `lib-types-watcher` (base compose, no profile) shows in the resolved production config without healthcheck, limits, cap_drop or log rotation (probably dev-only; needs a profile or confirmation) |
+| adopt-dont-shop | VPS-21/22 | scheduled backup restore tests are skipped (`BACKUPS_ENABLED` is not set; needs a person) |
 
-Not checked: VPS-19 (redirect), VPS-20 (headers), VPS-26 (rollback drill recency).
+Closed since 2026-12-22: VPS-13/14. The files deploy.yml runs (each environment file on its own) pass; the earlier gap
+came from resolving them on top of `docker-compose.yml`, which no deploy does (see VPS-12, rule needs a decision).
+
+Not checked: VPS-19 (redirect), VPS-20 (headers).
