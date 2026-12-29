@@ -104,9 +104,8 @@ Check: `gh api repos/{o}/{r}/rules/branches/{default}` has a `required_status_ch
 ## GitHub Actions hardening
 
 **COMMON-19** · MUST · Every `uses:` reference is pinned to a full 40-character commit SHA with a version comment
-(`uses: actions/checkout@<sha> # v5.0.0`); the one exception is `ideaSquared/*` reusable workflows, which use their
-moving major tag (`@v1`). [S8][S9]
-Check: `grep -rhoE 'uses: [^ ]+@[^ #]+' .github | grep -vE '@[0-9a-f]{40}$|^uses: \./|^uses: ideaSquared/[^/@]+/\.github/workflows/[^@]+\.ya?ml@v[0-9]+$'` is empty.
+(`uses: actions/checkout@<sha> # v5.0.0`), `ideaSquared/*` reusable workflows included. [S8][S9]
+Check: `grep -rhoE 'uses: [^ ]+@[^ #]+' .github | grep -vE '@[0-9a-f]{40}$|^uses: \./'` is empty.
 
 **COMMON-20** · MUST · Every workflow declares a top-level `permissions:` of `contents: read` (or `{}`), and any write
 scope is granted on the job that needs it. [S8][S9]
@@ -169,8 +168,11 @@ Check: `gh api repos/{o}/{r}/rules/branches/{default} --jq '[.[].type]'` contain
 ## Secrets
 
 **COMMON-31** · MUST · No secret is committed: `.env*` and `.dev.vars*` are git-ignored except `*.example` files,
-and every variable the code reads is listed (without a value) in an example file. [S15][S16]
-Check: `git ls-files | grep -E '(^|/)(\.env|\.dev\.vars)(\.|$)' | grep -v '\.example$'` is empty.
+and every variable the code reads is listed (without a value) in an example file. A `.env.<name>` file may be tracked when
+it holds only public values (for example URLs that ship in the frontend bundle) and `.gitignore` un-ignores it by name
+with a comment that says so. `.env` and `.dev.vars*` are never tracked. [S15][S16]
+Check: every file from `git ls-files | grep -E '(^|/)(\.env|\.dev\.vars)(\.|$)' | grep -v '\.example$'` is a `.env.<name>`
+file that `.gitignore` un-ignores by name with that comment, and holds no secret.
 
 **COMMON-32** · MUST · Secret scanning and push protection are on wherever GitHub offers them for the repo
 (always for public repos). [S12]
@@ -267,7 +269,6 @@ access to them).
 | ideasquared-website | COMMON-32  | secret scanning and push protection are disabled (needs a person)                |
 | creatrgrid          | COMMON-18  | no rules apply to `main` (needs a person)                                        |
 | creatrgrid          | COMMON-30  | no rules apply to `main` (needs a person)                                        |
-| creatrgrid          | COMMON-31  | `.env.e2e` and `.env.staging` are tracked on purpose, public values only (see `.gitignore`; rule needs a decision) |
 | shipper             | COMMON-16  | `deploy.yml`, `gate.yml`, `report.yml` (reusable) have no workflow-level concurrency |
 | shipper             | COMMON-32  | secret scanning push protection is disabled (needs a person)                     |
 | eng                 | COMMON-32  | secret scanning push protection is disabled (needs a person)                     |
@@ -279,6 +280,6 @@ access to them).
 
 Closed since 2026-12-22: COMMON-18 and COMMON-30 in agent-idea, shipper and eng (rulesets applied).
 
-Not checked (the sweep's API access is blocked): the COMMON-27 alerts endpoint and COMMON-33 in every repo. eng's
-`LICENSE` is MIT with a named holder: confirm that is intended (COMMON-40). Open question: adopt-dont-shop is
+Not checked (the sweep's API access is blocked): the COMMON-27 alerts endpoint and COMMON-33 in every repo. Closed by
+owner decision, 2026-12-29: creatrgrid COMMON-31 (the rule now allows it), and eng's MIT `LICENSE` is intended. Open question: adopt-dont-shop is
 AGPL-3.0-only, while the owner decision at the top of this file says products are proprietary.

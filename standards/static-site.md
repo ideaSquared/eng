@@ -39,7 +39,7 @@ Check: `.env.staging.name` ends in `-staging`; `.env.staging.routes` set.
 
 **SITE-17** · MUST · Deploys go through shipper: `ship.yaml` has a `cloudflare-worker` component for the site with a
 `health` URL (the site's `/`) per environment, `environments.staging.wranglerEnv: staging`, and
-`production.requires: [staging]`; CI calls `ideaSquared/shipper/.github/workflows/deploy.yml@v1` and nothing runs `wrangler deploy`
+`production.requires: [staging]`; CI calls `ideaSquared/shipper/.github/workflows/deploy.yml` pinned to a full commit SHA (CF-18) and nothing runs `wrangler deploy`
 directly. [P6]
 Check: `yq '.components[].type' ship.yaml` is `cloudflare-worker`; `.environments.production.requires` has
 `staging`; `.environments.staging.wranglerEnv` is `staging`; each component has `health`; CF-18's grep passes.
@@ -114,6 +114,3 @@ Check: `jq '.vars, .secrets' wrangler.jsonc` are null; `grep -rniE '(api[_-]?key
 
 No SITE MUST gaps found by the Consistency sweep of 2026-12-29 (SITE-04 and SITE-15 checked against the live URLs).
 ideasquared-website is served by Cloudflare Workers static assets.
-
-Open question: CF-18 and SITE-17 say `deploy.yml@v1`, but agent-idea and ideasquared-website pin shipper to a SHA
-(with a CI check that the pins match). The rule and the repos disagree; the rule needs a decision (see COMMON-19).

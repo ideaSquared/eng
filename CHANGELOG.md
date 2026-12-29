@@ -3,6 +3,13 @@
 All notable changes to this project are documented here, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 format. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.4.5] - 2026-12-29
+
+### Changed
+
+- Standards, by owner decision: VPS-12 to VPS-14 allow standalone Compose files per environment, COMMON-31 allows tracked
+  env files that hold only public values, and COMMON-19, CF-18 and SITE-17 ask for shipper pinned to a commit SHA.
+
 ## [0.4.4] - 2026-12-29
 
 ### Changed

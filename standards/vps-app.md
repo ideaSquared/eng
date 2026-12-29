@@ -54,20 +54,22 @@ Check: `yq '.updates[].package-ecosystem' .github/dependabot.yml` includes `dock
 
 ## Compose
 
-**VPS-12** · MUST · Compose files follow one layout: `docker-compose.yml` (shared base and dev),
-`docker-compose.staging.yml` and `docker-compose.prod.yml` (overrides), and CI validates each combination with
+**VPS-12** · MUST · Compose files follow one layout: `docker-compose.yml` (dev), `docker-compose.staging.yml` and
+`docker-compose.prod.yml`. The staging and production files may each stand alone or be overrides on top of
+`docker-compose.yml`; the repo picks one way and deploys that way. CI validates exactly the files each deploy uses with
 `docker compose -f … config --quiet`. [D6]
-Check: the three files exist; `ci.yml` runs `docker compose … config` for staging and production.
+Check: the three files exist; `ci.yml` runs `docker compose … config` for staging and production with the same `-f` files
+as the deploy.
 
 **VPS-13** · MUST · Every long-running service has a healthcheck (image `HEALTHCHECK` or compose `healthcheck`),
 and services that depend on another use `depends_on: { <svc>: { condition: service_healthy } }`. [D6]
-Check: `docker compose -f docker-compose.yml -f docker-compose.prod.yml config --format json | jq` shows a
+Check: `docker compose -f … config --format json | jq`, with the `-f` files the production deploy uses (VPS-12), shows a
 `healthcheck` (or image healthcheck) for every service with a `restart` policy.
 
 **VPS-14** · MUST · Every production service sets `restart: unless-stopped` (or `always`), a memory limit
 (`deploy.resources.limits.memory`), `security_opt: [no-new-privileges:true]` and `cap_drop: [ALL]` (adding back only
 named capabilities). [D2][D6]
-Check: the resolved production config has all four keys on every service.
+Check: the production config, resolved from the `-f` files the deploy uses (VPS-12), has all four keys on every service.
 
 **VPS-15** · SHOULD · Services run with `read_only: true` and `tmpfs` for scratch paths where the app allows it. [D2]
 Check: `read_only: true` on each stateless service.
@@ -181,12 +183,12 @@ MUST gaps from the Consistency sweep of 2026-12-29 (adopt-dont-shop).
 
 | Repo            | Rule ID | What is missing                                                                  |
 | --------------- | ------- | -------------------------------------------------------------------------------- |
-| adopt-dont-shop | VPS-22  | no manual restore drill logged yet (first due 2026-12-31; needs a person)        |
+| adopt-dont-shop | VPS-22  | no manual restore drill logged yet (due once production backups are on; needs a person) |
 | adopt-dont-shop | VPS-25  | `ship.yaml` has no `production` environment or `requires: [staging]` (needs a person) |
 | adopt-dont-shop | VPS-28  | `uptime.yml` cron is commented out until production exists (needs a person)      |
 | adopt-dont-shop | VPS-21/22 | scheduled backup restore tests are skipped (`BACKUPS_ENABLED` is not set; needs a person) |
 
 Closed since 2026-12-22: VPS-13/14. The files deploy.yml runs (each environment file on its own) pass; the earlier gap
-came from resolving them on top of `docker-compose.yml`, which no deploy does (see VPS-12, rule needs a decision).
+came from resolving them on top of `docker-compose.yml`, which no deploy does. VPS-12 to VPS-14 now allow this (owner decision, 2026-12-29).
 
 Not checked: VPS-19 (redirect), VPS-20 (headers).
