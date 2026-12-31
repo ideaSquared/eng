@@ -3,6 +3,13 @@
 All notable changes to this project are documented here, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 format. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-12-31
+
+### Changed
+
+- `eng` asks before it updates eng, ship and idea. It says which have an update and installs only after `y` or `yes`.
+  Before, it installed them without asking. `eng update` and `eng setup` still install straight away.
+
 ## [0.4.5] - 2026-12-29
 
 ### Changed

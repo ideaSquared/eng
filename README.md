@@ -134,8 +134,9 @@ eng ops find <words...>      # search every product's commands
   `PNPM_HOME` by pnpm 10 shadow a fresh install. Fix it with `pnpm setup` (pnpm 11.15.1 or later), or delete the old
   `ship`, `idea` and `eng` shims in `PNPM_HOME`. `eng update` records an install only after this check passes. The
   installers remove those old shims for you (only those three names, only files that are pnpm shims).
-- Every time you run `eng`, it first checks GitHub (a quick `git ls-remote`) and updates eng, ship and idea if
-  any is newer, then carries on. Offline, it skips the check. `ENG_NO_UPDATE=1` turns it off.
+- Every time you run `eng`, it first checks GitHub (a quick `git ls-remote`). If eng, ship or idea has an update, it
+  says which and asks. Only `y` or `yes` installs; any other answer carries on with the versions you have, and eng asks
+  again the next time you start it. Offline, it skips the check. `ENG_NO_UPDATE=1` turns it off.
 - Run `eng update` whenever you start work after a break, to pull your repos too. It is safe to run any time.
 
 ## The shell
