@@ -3,6 +3,12 @@
 All notable changes to this project are documented here, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 format. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.4.6] - 2026-12-31
+
+### Changed
+
+- Bump the development dependency `minimatch` to 11.0.31.
+
 ## [0.4.5] - 2026-12-29
 
 ### Changed
