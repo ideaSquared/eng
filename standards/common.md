@@ -58,9 +58,10 @@ Check: `jq -e '.scripts.typecheck // .scripts["type-check"]' package.json`; the 
 
 ## Lint and format
 
-**COMMON-10** · MUST · ESLint runs from a flat config (`eslint.config.{js,mjs,ts}`) through a `lint` script, and CI
-runs it. [S6]
-Check: `ls eslint.config.*`; `jq -e .scripts.lint package.json`; `pnpm lint` in `ci.yml`.
+**COMMON-10** · MUST · Oxlint runs from a config file (`.oxlintrc.json` or `oxlint.config.ts`) through a `lint` script,
+and CI runs it. No repo lints with ESLint. [S6]
+Check: `ls .oxlintrc.json oxlint.config.ts`; `jq -e .scripts.lint package.json`; `pnpm lint` in `ci.yml`; no `eslint`
+package in any `package.json`.
 
 **COMMON-11** · MUST · Prettier is configured (`.prettierrc*` or `prettier` key) with a `format:check` script
 (`prettier --check .`), and CI runs it.
@@ -207,9 +208,9 @@ Check: `sha256sum` equals that of `agent-idea/.claude/skills/logging/SKILL.md` o
 ## Logging
 
 **COMMON-38** · MUST · Server-side code (Workers, services, bots, cron jobs) logs only through `@ideasquared/log`,
-and CI fails on `console.*` in server code (ESLint `no-console: error`, or a grep step allowing
+and CI fails on `console.*` in server code (Oxlint `no-console: error`, or a grep step allowing
 `// logging-exempt: <reason>`); CLI output is exempt (cli-tool.md). [S17]
-Check: `no-console` is `error` in the ESLint config for server paths, or `ci.yml` has the console grep step.
+Check: `no-console` is `error` in the Oxlint config for server paths, or `ci.yml` has the console grep step.
 
 ## Security policy, licence, visibility
 
@@ -236,7 +237,7 @@ Check: a workflow uses `ossf/scorecard-action` (SHA-pinned) with `schedule:`.
 - [S3] pnpm supply-chain security: https://pnpm.io/supply-chain-security
 - [S4] pnpm settings (`pnpm-workspace.yaml`): https://pnpm.io/settings
 - [S5] TypeScript `strict` and related options: https://www.typescriptlang.org/tsconfig/#strict
-- [S6] ESLint flat config: https://eslint.org/docs/latest/use/configure/configuration-files
+- [S6] Oxlint configuration: https://oxc.rs/docs/guide/usage/linter/config
 - [S7] Conventional Commits 1.0.0: https://www.conventionalcommits.org/en/v1.0.0/ and commitlint: https://commitlint.js.org/
 - [S8] GitHub Actions security hardening: https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions
 - [S9] OpenSSF Scorecard checks (Pinned-Dependencies, Token-Permissions, Dangerous-Workflow): https://github.com/ossf/scorecard/blob/main/docs/checks.md
@@ -272,13 +273,13 @@ access to them).
 | shipper             | COMMON-16  | `deploy.yml`, `gate.yml`, `report.yml` (reusable) have no workflow-level concurrency |
 | shipper             | COMMON-32  | secret scanning push protection is disabled (needs a person)                     |
 | eng                 | COMMON-32  | secret scanning push protection is disabled (needs a person)                     |
-| pairflix            | COMMON-10  | oxlint, no ESLint flat config (needs a person: adopt ESLint or amend the rule)   |
 | pairflix            | COMMON-32  | secret scanning push protection is disabled (needs a person)                     |
 | adopt-dont-shop     | COMMON-07  | `apps/dev` and the app template `tsconfig.node.json` lack `strict` (PR)          |
 | adopt-dont-shop     | COMMON-15  | `ci.yml` does not run on push to `main`; `ship.yml` dispatches it per deploy (deliberate; needs a decision) |
 | adopt-dont-shop     | COMMON-32  | secret scanning push protection is disabled (needs a person)                     |
 
-Closed since 2026-12-22: COMMON-18 and COMMON-30 in agent-idea, shipper and eng (rulesets applied).
+Closed since 2026-12-22: COMMON-18 and COMMON-30 in agent-idea, shipper and eng (rulesets applied). Closed on
+2027-01-01: COMMON-10 in pairflix (the rule now asks for Oxlint).
 
 Not checked (the sweep's API access is blocked): the COMMON-27 alerts endpoint and COMMON-33 in every repo. Closed by
 owner decision, 2026-12-29: creatrgrid COMMON-31 (the rule now allows it), and eng's MIT `LICENSE` is intended. Open question: adopt-dont-shop is

@@ -3,6 +3,16 @@
 All notable changes to this project are documented here, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 format. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2027-01-01
+
+### Changed
+
+- Standards, by owner decision: COMMON-10 requires Oxlint in place of ESLint in every repo, because typescript-eslint
+  does not support TypeScript 7. COMMON-38 and UI-04 name Oxlint, and UI-04 asks for Oxlint's `jsx-a11y` plugin. The
+  pairflix exception to COMMON-10 is closed.
+- The shared logging skill names Oxlint and `// oxlint-disable-next-line no-console -- <reason>`.
+- eng itself lints with Oxlint, with the same rules as before.
+
 ## [0.4.6] - 2026-12-31
 
 ### Changed
