@@ -24,8 +24,9 @@ tests on `pull_request`.
 one entry per rule and component or page, each with a comment saying why; the list only shrinks. [U2]
 Check: no `rules: { '<id>': { enabled: false } }` outside that one file; every entry in it has a comment.
 
-**UI-04** · MUST · React repos lint JSX with `eslint-plugin-jsx-a11y` (`recommended` config or stricter). [U3]
-Check: the ESLint config loads `jsx-a11y` and `pnpm lint` runs it over the apps and the component library.
+**UI-04** · MUST · React repos lint JSX with Oxlint's `jsx-a11y` plugin, with at least the rules of
+`eslint-plugin-jsx-a11y`'s `recommended` config that Oxlint has. [U3]
+Check: the Oxlint config lists `jsx-a11y` in `plugins` and `pnpm lint` runs it over the apps and the component library.
 
 **UI-05** · MUST · Every interactive element can be reached and used with the keyboard alone, in a logical order, with a
 visible focus indicator (at least 3:1 contrast against its background); no positive `tabindex`; focus is never removed
@@ -107,7 +108,8 @@ Check: the audit's report lists findings per heuristic.
 
 - [U1] WCAG 2.2: https://www.w3.org/TR/WCAG22/
 - [U2] axe-core rule tags and configuration: https://github.com/dequelabs/axe-core/blob/develop/doc/API.md
-- [U3] eslint-plugin-jsx-a11y: https://github.com/jsx-eslint/eslint-plugin-jsx-a11y
+- [U3] Oxlint plugins (`jsx-a11y`): https://oxc.rs/docs/guide/usage/linter/plugins.html; the rules come from
+  eslint-plugin-jsx-a11y: https://github.com/jsx-eslint/eslint-plugin-jsx-a11y
 - [U4] WAI-ARIA Authoring Practices Guide (keyboard, dialogs, focus): https://www.w3.org/WAI/ARIA/apg/
 - [U5] GOV.UK Design System, error messages and accessibility: https://design-system.service.gov.uk/components/error-message/
 - [U6] MDN, `prefers-reduced-motion`: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
