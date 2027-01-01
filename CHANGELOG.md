@@ -10,6 +10,12 @@ format. This project follows [Semantic Versioning](https://semver.org/).
 - `eng` asks before it updates eng, ship and idea. It says which have an update and installs only after `y` or `yes`.
   Before, it installed them without asking. `eng update` and `eng setup` still install straight away.
 
+## [0.4.6] - 2026-12-31
+
+### Changed
+
+- Bump the development dependency `minimatch` to 11.0.31.
+
 ## [0.4.5] - 2026-12-29
 
 ### Changed
