@@ -1,6 +1,6 @@
 // The environment an eng session is fixed to: staging unless started with --production, and never switched after.
 // Pure: src/cli.ts reads the flags and the typed answer, and wires this to the terminal.
-import { paint, PALETTE } from "./theme.js";
+import { paint, PALETTE } from './theme.js';
 export const ENVIRONMENTS = ['staging', 'production'];
 export const isEnvironment = (word) => ENVIRONMENTS.some((e) => e === word);
 // --production and --env production mean the same; --env staging is the default spelled out. Nothing else is accepted.

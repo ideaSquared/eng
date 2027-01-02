@@ -6,19 +6,19 @@ import { homedir } from 'node:os';
 import { delimiter, dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { parseArgs, promisify } from 'node:util';
-import { chooseAction } from "./app.js";
-import { BASE_TOOLS, parseScopes, checkGitHubLogin, checkOpsAccess, checkTool, formatResults, OPS_TOKEN_URL, pythonTool, TOOLS, } from "./checks.js";
-import { checkClaude, claudeDir, installClaude } from "./claude.js";
-import { depsSteps, GLOBAL_CLIS, GLOBAL_PACKAGES, GLOBAL_REPOS, ORG, planRepo, pythonCommand, REPOS, runDepsSteps, venvPython, } from "./repos.js";
-import { isUpdateAccepted, parseLsRemote, shouldCheck, staleRepos, updateQuestion } from "./self-update.js";
-import { reclaimTerminal, releaseTerminal, spawn } from "./exec.js";
-import { banner, complete, prompt, route } from "./shell.js";
-import { CONFIRM_PROMPT, isProductionConfirmed, productionWarning, resolveEnvironment } from "./session.js";
-import { colour, OPS_PRODUCTS, plain, runOps, terminals } from "./ops.js";
-import { checkGlobalCli, foldersWith, isRunnable } from "./shims.js";
-import { installTheme } from "./skin.js";
-import { paint, PALETTE } from "./theme.js";
-import { readVersion } from "./version.js";
+import { chooseAction } from './app.js';
+import { BASE_TOOLS, parseScopes, checkGitHubLogin, checkOpsAccess, checkTool, formatResults, OPS_TOKEN_URL, pythonTool, TOOLS, } from './checks.js';
+import { checkClaude, claudeDir, installClaude } from './claude.js';
+import { depsSteps, GLOBAL_CLIS, GLOBAL_PACKAGES, GLOBAL_REPOS, ORG, planRepo, pythonCommand, REPOS, runDepsSteps, venvPython, } from './repos.js';
+import { isUpdateAccepted, parseLsRemote, shouldCheck, staleRepos, updateQuestion } from './self-update.js';
+import { reclaimTerminal, releaseTerminal, spawn } from './exec.js';
+import { banner, complete, prompt, route } from './shell.js';
+import { CONFIRM_PROMPT, isProductionConfirmed, productionWarning, resolveEnvironment } from './session.js';
+import { colour, OPS_PRODUCTS, plain, runOps, terminals } from './ops.js';
+import { checkGlobalCli, foldersWith, isRunnable } from './shims.js';
+import { installTheme } from './skin.js';
+import { paint, PALETTE } from './theme.js';
+import { readVersion } from './version.js';
 const HELP = `eng: set up and update an ideaSquared developer machine
 
   eng [--production]           open the eng app: status, deploys, logs and runs from one themed menu
