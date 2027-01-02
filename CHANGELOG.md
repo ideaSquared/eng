@@ -3,6 +3,13 @@
 All notable changes to this project are documented here, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 format. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.5.1] - 2027-01-02
+
+### Changed
+
+- Bump the development dependency `typescript` to 7.1.2. `dist/` is rebuilt with it: only the quote style of import
+  paths changes.
+
 ## [0.5.0] - 2027-01-01
 
 ### Changed

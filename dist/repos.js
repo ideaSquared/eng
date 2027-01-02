@@ -1,4 +1,4 @@
-import { checkTool, pythonTool } from "./checks.js";
+import { checkTool, pythonTool } from './checks.js';
 // The repos a developer works in, and how each one should be brought up to date.
 export const ORG = 'ideaSquared';
 export const REPOS = [

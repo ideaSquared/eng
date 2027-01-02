@@ -1,10 +1,10 @@
 // eng ops: a client for every product that exposes the @ideasquared/ops contract. All the logic lives here, with the
 // terminal, the token and the network passed in, so it is tested without any of them. src/cli.ts wires them up.
-import { parseArgs } from "./vendor/ops/args.js";
-import { fetchCatalog, invoke } from "./vendor/ops/client.js";
-import { OpsError } from "./vendor/ops/contract.js";
-import { ORG_NAME } from "./checks.js";
-import { paint, PALETTE } from "./theme.js";
+import { parseArgs } from './vendor/ops/args.js';
+import { fetchCatalog, invoke } from './vendor/ops/client.js';
+import { OpsError } from './vendor/ops/contract.js';
+import { ORG_NAME } from './checks.js';
+import { paint, PALETTE } from './theme.js';
 export const OPS_ENVIRONMENTS = ['staging', 'production'];
 // pairflix has no deployed URL yet; point it anywhere with ENG_OPS_URL_PAIRFLIX_STAGING (or _PRODUCTION) until it
 // has one. ads serves only the shared contract here; unlocks and history stay in adopt-dont-shop's `pnpm ops`.

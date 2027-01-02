@@ -1,6 +1,6 @@
 // Vendored from ideaSquared/agent-idea packages/ops/src/args.ts at ops-v0.1.1. Do not edit here: change it there,
 // release it, then copy it again. eng installs globally from GitHub, and pnpm refuses URL or git dependencies there.
-import { OpsError } from "./contract.js";
+import { OpsError } from './contract.js';
 const ID = /^\S{1,128}$/;
 function checkValue(field, value) {
     const bad = (what) => {

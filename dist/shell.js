@@ -1,8 +1,8 @@
 // The logic behind `eng shell`: a prompt where short words route to ship, idea and eng. Pure: src/cli.ts wires it to
 // the terminal. Nothing here starts a process, and nothing here ever adds --yes: production safety stays with ship.
-import { IDEA_PROJECTS, SHIP_PRODUCTS } from "./menu.js";
-import { ENVIRONMENTS, envStyle, fixedMessage, isEnvironment, mismatchMessage, namedEnvironments } from "./session.js";
-import { paint, PALETTE } from "./theme.js";
+import { IDEA_PROJECTS, SHIP_PRODUCTS } from './menu.js';
+import { ENVIRONMENTS, envStyle, fixedMessage, isEnvironment, mismatchMessage, namedEnvironments } from './session.js';
+import { paint, PALETTE } from './theme.js';
 const message = (text) => ({ kind: 'message', text });
 const run = (command, args) => ({ kind: 'run', command, args });
 export const HELP_TEXT = `  deploy <product> [env]      ship deploy <product> <env>
