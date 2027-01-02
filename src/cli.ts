@@ -35,7 +35,7 @@ import {
   venvPython,
   type RepoState,
 } from './repos.ts';
-import { listNames, parseLsRemote, shouldCheck, staleRepos, type Shas } from './self-update.ts';
+import { isUpdateAccepted, parseLsRemote, shouldCheck, staleRepos, updateQuestion, type Shas } from './self-update.ts';
 import { reclaimTerminal, releaseTerminal, spawn } from './exec.ts';
 import { banner, complete, prompt, route, type ShellState } from './shell.ts';
 import { CONFIRM_PROMPT, isProductionConfirmed, productionWarning, resolveEnvironment, type Environment } from './session.ts';
@@ -71,7 +71,8 @@ prints only the help lines matching every word.
 The app and the shell start in staging. --production (or --env production) starts in production after a warning and
 you typing production; --env staging is the default spelled out. The environment is fixed for the session.
 Repos live in ~/ideasquared unless you pass --dir to setup (it is remembered) or set ENG_DIR.
-Every run first updates eng, ship and idea if GitHub has newer versions. ENG_NO_UPDATE=1 turns that off.`;
+Every run first checks GitHub for newer versions of eng, ship and idea, and asks before it installs them.
+ENG_NO_UPDATE=1 turns that off.`;
 
 const CONFIG = join(homedir(), '.config', 'eng', 'config.json');
 
@@ -236,12 +237,33 @@ const installGlobals = async (): Promise<boolean> => {
   return true;
 };
 
-// Brings eng, ship and idea up to date before eng does anything else. True when eng itself changed.
+// Asks one question in the terminal. A closed input answers undefined; Ctrl-C leaves eng.
+const askLine = (question: string): Promise<string | undefined> =>
+  new Promise((done) => {
+    const rl = createInterface({ input: process.stdin, output: process.stdout });
+    rl.on('SIGINT', () => process.exit(130));
+    rl.on('close', () => done(undefined));
+    rl.question(question, (answer) => {
+      done(answer);
+      rl.close();
+    });
+  });
+
+// Offers to bring eng, ship and idea up to date before eng does anything else. True when eng itself changed.
 const selfUpdate = async (): Promise<boolean> => {
   const latest = await latestCommits();
   const stale = staleRepos(readConfig().installed ?? {}, latest);
   if (stale.length === 0) return false;
-  console.log(paint(PALETTE.accent, `↻ Updating ${listNames(stale.map((repo) => GLOBAL_CLIS[repo] ?? repo))}...`));
+  const names = stale.map((repo) => GLOBAL_CLIS[repo] ?? repo);
+  const accepted = isUpdateAccepted(await askLine(paint(PALETTE.accent, updateQuestion(names, Object.values(GLOBAL_CLIS)))));
+  releaseTerminal(process.stdin);
+  if (!accepted) {
+    // The eng commands this session starts inherit this, so the answer holds until eng is started again.
+    process.env.ENG_NO_UPDATE = '1';
+    console.log(paint(PALETTE.muted, 'Not updated. Run eng update when you are ready.'));
+    return false;
+  }
+  console.log(paint(PALETTE.accent, '↻ Updating...'));
   const result = spawn('pnpm', ['add', '-g', ...GLOBAL_PACKAGES], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
   if (result.status !== 0) {
     console.log(paint(PALETTE.warning, '! The update failed. Run eng update to see why.'));

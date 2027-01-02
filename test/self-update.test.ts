@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { listNames, parseLsRemote, shouldCheck, staleRepos } from '../src/self-update.ts';
+import { isUpdateAccepted, listNames, parseLsRemote, shouldCheck, staleRepos, updateQuestion } from '../src/self-update.ts';
 
 const A = 'a'.repeat(40);
 const B = 'b'.repeat(40);
@@ -40,6 +40,22 @@ describe('shouldCheck', () => {
     expect(shouldCheck(undefined, { ENG_NO_UPDATE: '1' }, true)).toBe(false);
     expect(shouldCheck('update', {}, true)).toBe(false);
     expect(shouldCheck('setup', {}, true)).toBe(false);
+  });
+});
+
+describe('isUpdateAccepted', () => {
+  it('installs only on y or yes', () => {
+    for (const answer of ['y', 'Y', 'yes', ' YES ']) expect(isUpdateAccepted(answer)).toBe(true);
+  });
+
+  it('treats Enter, any other answer and a closed input as no', () => {
+    for (const answer of ['', ' ', 'n', 'no', 'yep', 'maybe yes', undefined]) expect(isUpdateAccepted(answer)).toBe(false);
+  });
+});
+
+describe('updateQuestion', () => {
+  it('names what has an update and everything a yes installs', () => {
+    expect(updateQuestion(['ship'], ['eng', 'ship', 'idea'])).toBe('Update available for ship. Install the latest eng, ship and idea now? [y/N] ');
   });
 });
 

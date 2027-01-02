@@ -14,5 +14,12 @@ export const staleRepos = (installed: Shas, latest: Readonly<Record<string, stri
 export const shouldCheck = (command: string | undefined, env: Readonly<Record<string, string | undefined>>, interactive: boolean): boolean =>
   interactive && !env.ENG_NO_UPDATE && command !== 'update' && command !== 'setup';
 
+// Only a typed y or yes installs. Enter, anything else and a closed input (undefined) all mean no.
+export const isUpdateAccepted = (answer: string | undefined): boolean => /^y(es)?$/i.test(answer?.trim() ?? '');
+
+// The CLIs are installed together, so the question names the ones with an update and everything a yes installs.
+export const updateQuestion = (stale: readonly string[], all: readonly string[]): string =>
+  `Update available for ${listNames(stale)}. Install the latest ${listNames(all)} now? [y/N] `;
+
 export const listNames = (names: readonly string[]): string =>
   names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
