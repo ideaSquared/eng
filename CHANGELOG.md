@@ -3,6 +3,30 @@
 All notable changes to this project are documented here, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 format. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] - 2027-01-02
+
+### Changed
+
+- `eng` asks before it updates eng, ship and idea. It says which have an update and installs only after `y` or `yes`.
+  Before, it installed them without asking. `eng update` and `eng setup` still install straight away.
+
+## [0.5.1] - 2027-01-02
+
+### Changed
+
+- Bump the development dependency `typescript` to 7.1.2. `dist/` is rebuilt with it: only the quote style of import
+  paths changes.
+
+## [0.5.0] - 2027-01-01
+
+### Changed
+
+- Standards, by owner decision: COMMON-10 requires Oxlint in place of ESLint in every repo, because typescript-eslint
+  does not support TypeScript 7. COMMON-38 and UI-04 name Oxlint, and UI-04 asks for Oxlint's `jsx-a11y` plugin. The
+  pairflix exception to COMMON-10 is closed.
+- The shared logging skill names Oxlint and `// oxlint-disable-next-line no-console -- <reason>`.
+- eng itself lints with Oxlint, with the same rules as before.
+
 ## [0.4.6] - 2026-12-31
 
 ### Changed

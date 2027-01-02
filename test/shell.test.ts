@@ -255,7 +255,7 @@ describe('tab completion', () => {
 });
 
 describe('the prompt', () => {
-  // eslint-disable-next-line no-control-regex
+  // oxlint-disable-next-line no-control-regex
   const plain = (text: string) => text.replace(/\x1b\[[0-9;]*m/g, '');
 
   it('shows one glyph and the current environment', () => {

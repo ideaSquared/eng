@@ -6,19 +6,19 @@ import { homedir } from 'node:os';
 import { delimiter, dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { parseArgs, promisify } from 'node:util';
-import { chooseAction } from "./app.js";
-import { BASE_TOOLS, parseScopes, checkGitHubLogin, checkOpsAccess, checkTool, formatResults, OPS_TOKEN_URL, pythonTool, TOOLS, } from "./checks.js";
-import { checkClaude, claudeDir, installClaude } from "./claude.js";
-import { depsSteps, GLOBAL_CLIS, GLOBAL_PACKAGES, GLOBAL_REPOS, ORG, planRepo, pythonCommand, REPOS, runDepsSteps, venvPython, } from "./repos.js";
-import { listNames, parseLsRemote, shouldCheck, staleRepos } from "./self-update.js";
-import { reclaimTerminal, releaseTerminal, spawn } from "./exec.js";
-import { banner, complete, prompt, route } from "./shell.js";
-import { CONFIRM_PROMPT, isProductionConfirmed, productionWarning, resolveEnvironment } from "./session.js";
-import { colour, OPS_PRODUCTS, plain, runOps, terminals } from "./ops.js";
-import { checkGlobalCli, foldersWith, isRunnable } from "./shims.js";
-import { installTheme } from "./skin.js";
-import { paint, PALETTE } from "./theme.js";
-import { readVersion } from "./version.js";
+import { chooseAction } from './app.js';
+import { BASE_TOOLS, parseScopes, checkGitHubLogin, checkOpsAccess, checkTool, formatResults, OPS_TOKEN_URL, pythonTool, TOOLS, } from './checks.js';
+import { checkClaude, claudeDir, installClaude } from './claude.js';
+import { depsSteps, GLOBAL_CLIS, GLOBAL_PACKAGES, GLOBAL_REPOS, ORG, planRepo, pythonCommand, REPOS, runDepsSteps, venvPython, } from './repos.js';
+import { isUpdateAccepted, parseLsRemote, shouldCheck, staleRepos, updateQuestion } from './self-update.js';
+import { reclaimTerminal, releaseTerminal, spawn } from './exec.js';
+import { banner, complete, prompt, route } from './shell.js';
+import { CONFIRM_PROMPT, isProductionConfirmed, productionWarning, resolveEnvironment } from './session.js';
+import { colour, OPS_PRODUCTS, plain, runOps, terminals } from './ops.js';
+import { checkGlobalCli, foldersWith, isRunnable } from './shims.js';
+import { installTheme } from './skin.js';
+import { paint, PALETTE } from './theme.js';
+import { readVersion } from './version.js';
 const HELP = `eng: set up and update an ideaSquared developer machine
 
   eng [--production]           open the eng app: status, deploys, logs and runs from one themed menu
@@ -45,7 +45,8 @@ prints only the help lines matching every word.
 The app and the shell start in staging. --production (or --env production) starts in production after a warning and
 you typing production; --env staging is the default spelled out. The environment is fixed for the session.
 Repos live in ~/ideasquared unless you pass --dir to setup (it is remembered) or set ENG_DIR.
-Every run first updates eng, ship and idea if GitHub has newer versions. ENG_NO_UPDATE=1 turns that off.`;
+Every run first checks GitHub for newer versions of eng, ship and idea, and asks before it installs them.
+ENG_NO_UPDATE=1 turns that off.`;
 const CONFIG = join(homedir(), '.config', 'eng', 'config.json');
 const runIn = (cwd) => (command, args) => {
     const result = spawn(command, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
@@ -176,13 +177,32 @@ const installGlobals = async () => {
     recordInstalled(latest);
     return true;
 };
-// Brings eng, ship and idea up to date before eng does anything else. True when eng itself changed.
+// Asks one question in the terminal. A closed input answers undefined; Ctrl-C leaves eng.
+const askLine = (question) => new Promise((done) => {
+    const rl = createInterface({ input: process.stdin, output: process.stdout });
+    rl.on('SIGINT', () => process.exit(130));
+    rl.on('close', () => done(undefined));
+    rl.question(question, (answer) => {
+        done(answer);
+        rl.close();
+    });
+});
+// Offers to bring eng, ship and idea up to date before eng does anything else. True when eng itself changed.
 const selfUpdate = async () => {
     const latest = await latestCommits();
     const stale = staleRepos(readConfig().installed ?? {}, latest);
     if (stale.length === 0)
         return false;
-    console.log(paint(PALETTE.accent, `↻ Updating ${listNames(stale.map((repo) => GLOBAL_CLIS[repo] ?? repo))}...`));
+    const names = stale.map((repo) => GLOBAL_CLIS[repo] ?? repo);
+    const accepted = isUpdateAccepted(await askLine(paint(PALETTE.accent, updateQuestion(names, Object.values(GLOBAL_CLIS)))));
+    releaseTerminal(process.stdin);
+    if (!accepted) {
+        // The eng commands this session starts inherit this, so the answer holds until eng is started again.
+        process.env.ENG_NO_UPDATE = '1';
+        console.log(paint(PALETTE.muted, 'Not updated. Run eng update when you are ready.'));
+        return false;
+    }
+    console.log(paint(PALETTE.accent, '↻ Updating...'));
     const result = spawn('pnpm', ['add', '-g', ...GLOBAL_PACKAGES], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
     if (result.status !== 0) {
         console.log(paint(PALETTE.warning, '! The update failed. Run eng update to see why.'));

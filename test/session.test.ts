@@ -39,7 +39,7 @@ describe('the production confirmation', () => {
 });
 
 describe('the production warning', () => {
-  // eslint-disable-next-line no-control-regex
+  // oxlint-disable-next-line no-control-regex
   const plain = (text: string) => text.replace(/\x1b\[[0-9;]*m/g, '');
   const render = (width: number) => productionWarning(width).split('\n').map(plain);
 

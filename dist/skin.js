@@ -3,8 +3,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { createInterface } from 'node:readline/promises';
 import { homedir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
-import { spawn } from "./exec.js";
-import { CLINK_SCRIPT_NAME, clinkScript, hasOtherStarship, starshipConfig, windowsTerminalFragment, withPrompt } from "./theme.js";
+import { spawn } from './exec.js';
+import { CLINK_SCRIPT_NAME, clinkScript, hasOtherStarship, starshipConfig, windowsTerminalFragment, withPrompt } from './theme.js';
 const windows = process.platform === 'win32';
 const STARSHIP_CONFIG = join(homedir(), '.config', 'ideasquared', 'starship.toml');
 const ok = (command, args) => spawn(command, args, { stdio: 'ignore' }).status === 0;

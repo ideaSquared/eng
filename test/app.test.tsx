@@ -142,7 +142,7 @@ describe('the eng app', () => {
       const { stdin, chosen, lastFrame } = open();
       await press(stdin, '/', 'q', '2');
       expect(chosen).toEqual([]);
-      // eslint-disable-next-line no-control-regex
+      // oxlint-disable-next-line no-control-regex
       expect((lastFrame() ?? '').replace(/\x1b\[[0-9;]*m/g, '')).toContain('/ q2');
       expect(lastFrame()).toContain('no match');
     });
