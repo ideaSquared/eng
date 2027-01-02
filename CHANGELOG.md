@@ -3,6 +3,12 @@
 All notable changes to this project are documented here, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 format. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.6.1] - 2027-01-02
+
+### Changed
+
+- Bump the development dependency `js-yaml` to 4.3.3, which closes a security advisory. Nothing that eng installs changes.
+
 ## [0.6.0] - 2027-01-02
 
 ### Changed
