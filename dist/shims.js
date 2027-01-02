@@ -1,7 +1,7 @@
 // Where the global CLIs (ship, idea, eng) resolve on PATH. pnpm 11 moved global bins from PNPM_HOME to
 // PNPM_HOME/bin, so shims left there by pnpm 10 can sit earlier on PATH and win. Pure: the caller supplies
 // the PATH folders, a file-exists check and what `<tool> --version` printed.
-import { parseVersion } from "./checks.js";
+import { parseVersion } from './checks.js';
 export const shimNames = (name, windows) => (windows ? [name, `${name}.cmd`, `${name}.ps1`] : [name]);
 const trim = (dir) => dir.replace(/[\\/]+$/, '');
 const normal = (dir, windows) => (windows ? trim(dir).replaceAll('\\', '/').toLowerCase() : trim(dir));

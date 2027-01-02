@@ -2,9 +2,9 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // The eng app: a themed menu over eng, ship and idea. It only chooses; the CLI runs what was chosen.
 import { Box, render, Text, useApp, useInput } from 'ink';
 import { useMemo, useState } from 'react';
-import { describeAction, homeMenu, isMenu, searchIndex, searchMenu } from "./menu.js";
-import { envStyle } from "./session.js";
-import { PALETTE } from "./theme.js";
+import { describeAction, homeMenu, isMenu, searchIndex, searchMenu } from './menu.js';
+import { envStyle } from './session.js';
+import { PALETTE } from './theme.js';
 const MAX_MATCHES = 8;
 const Banner = ({ env }) => {
     const { color, badge } = envStyle(env);
